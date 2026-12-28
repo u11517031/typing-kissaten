@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英打喫茶店 | Showa Typing Kissaten</title>
+    <style>
+        :root {
+            --bg-cream: #f4ece1;
+            --main-brick: #8c2d19;
+            --accent-gold: #d99b26;
+            --text-dark: #362212;
+            --card-bg: #fff8f0;
+            --wood-dark: #4a2618;
+            --wood-mid: #6e3a23;
+            --olive-dark: #2f3b2a;
+
+            --l-pinky: #f2a6a0;
+            --l-ring: #f2c48d;
+            --l-middle: #f2e08d;
+            --l-index: #a3cfa3;
+            --r-index: #9ec5e6;
+            --r-middle: #cfa3e0;
+            --r-ring: #eb9fb9;
+            --r-pinky: #c7b0a6;
+        }
+
+        * { box-sizing: border-box; user-select: none; }
+
+        body {
+            font-family: 'Courier New', Courier, "Microsoft JhengHei", "PingFang TC", sans-serif;
+            background-color: var(--bg-cream);
+            background-image:
+                radial-gradient(rgba(140, 45, 25, 0.08) 1px, transparent 1px),
+                radial-gradient(rgba(217, 155, 38, 0.06) 1px, transparent 1px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 12px 16px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* 頂部招牌：正中間 */
+        .top-sign-wrap {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        .signboard {
+            text-align: center;
+            padding: 8px 34px;
+            background: var(--card-bg);
+            border: 3px solid var(--main-brick);
+            border-radius: 16px;
+            box-shadow: 0 4px 0 var(--main-brick), inset 0 0 0 3px var(--accent-gold);
+        }
+        h1 {
+            color: var(--main-brick);
+            margin: 0;
+            font-size: 1.75rem;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 0px rgba(217, 155, 38, 0.35);
+        }
+        .subtitle {
+            font-size: 0.78rem;
+            color: #7d5a44;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-top: 2px;
+        }
+
+        /* 營業選單：移至介面上方橫向排列 */
+        .top-nav-wrap {
+            width: 100%;
+            max-width: 1220px;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+        .tab-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--card-bg);
+            border: 3px solid var(--main-brick);
+            border-radius: 14px;
+            padding: 8px 16px;
+            box-shadow: 4px 4px 0px var(--main-brick);
+        }
+        .tab-btn {
+            padding: 8px 20px;
+            border: 2px solid var(--main-brick);
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: 10px;
+            box-shadow: 0 2.5px 0 var(--main-brick);
+            white-space: nowrap;
+            transition: all 0.1s ease;
+        }
+        .tab-btn:active { transform: translateY(2px); box-shadow: none; }
+        .tab-btn.active {
+            background: var(--main-brick);
+            color: #fff8f0;
+            box-shadow: 0 2.5px 0 var(--accent-gold);
+        }
+
+        /* 三欄式寬敞排版 */
+        .app-layout {
+            width: 100%;
+            max-width: 1220px;
+            display: grid;
+            grid-template-columns: 195px 1fr 205px;
+            gap: 14px;
+            align-items: start;
+        }
+
+        .side-card {
+            background: var(--card-bg);
+            border: 3px solid var(--main-brick);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0px var(--main-brick);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .side-title {
+            font-size: 0.88rem;
+            font-weight: bold;
+            color: var(--main-brick);
+            text-align: center;
+            border-bottom: 2px dashed #d2b48c;
+            padding-bottom: 6px;
+            margin-bottom: 2px;
+        }
+
+        .stage-btn {
+            width: 100%;
+            padding: 8px 6px;
+            border: 2px solid var(--main-brick);
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            font-weight: bold;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 0 var(--main-brick);
+            line-height: 1.3;
+        }
+        .stage-btn.active {
+            background: var(--main-brick);
+            color: #fff8f0;
+            box-shadow: 0 2px 0 var(--accent-gold);
+        }
+        .stage-btn.final-shop {
+            background: #2e7d32;
+            color: #fff;
+            border-color: #1b5e20;
+            box-shadow: 0 2px 0 #1b5e20;
+        }
+        .stage-btn.final-shop.active {
+            background: #1b5e20;
+            box-shadow: 0 2px 0 var(--accent-gold);
+        }
+
+        /* 右側狀態欄 */
+        .stat-box {
+            background: #fff;
+            border: 2px solid #d2b48c;
+            border-radius: 10px;
+            padding: 8px 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .stat-label { font-size: 0.74rem; color: #7d5a44; margin-bottom: 2px; }
+        .stat-value { font-size: 1.05rem; color: var(--main-brick); }
+
+        .btn-side {
+            width: 100%;
+            background: var(--accent-gold);
+            border: 2px solid var(--main-brick);
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 0.84rem;
+            cursor: pointer;
+            font-weight: bold;
+            color: #fff;
+            box-shadow: 0 2.5px 0 var(--main-brick);
+            white-space: nowrap;
+        }
+        .btn-side:active { transform: translateY(2px); box-shadow: none; }
+        .btn-side:disabled { opacity: 0.65; cursor: wait; }
+
+        .btn-mini {
+            background: var(--accent-gold);
+            border: 2px solid var(--main-brick);
+            border-radius: 16px;
+            padding: 3px 10px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            font-weight: bold;
+            color: #fff;
+            box-shadow: 0 2px 0 var(--main-brick);
+            white-space: nowrap;
+        }
+        .btn-mini:active { transform: translateY(2px); box-shadow: none; }
+
+        /* 中間主遊戲容器 */
+        .game-container {
+            width: 100%;
+            background: var(--card-bg);
+            border: 3px solid var(--main-brick);
+            border-radius: 16px;
+            box-shadow: 7px 7px 0px var(--main-brick);
+            overflow: hidden;
+            position: relative;
+        }
+        .awning {
+            height: 16px;
+            width: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--main-brick) 0px,
+                var(--main-brick) 26px,
+                #fff8f0 26px,
+                #fff8f0 52px
+            );
+            border-bottom: 3px solid var(--main-brick);
+        }
+        .game-body { padding: 14px 18px 16px; }
+
+        .game-panel {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+        .game-panel.active { display: flex; }
+
+        /* 店內常駐背景音樂控制列 */
+        .bgm-bar {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #362212;
+            color: #fff8f0;
+            border: 2px solid var(--accent-gold);
+            border-radius: 10px;
+            padding: 6px 12px;
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+        }
+        .bgm-bar select {
+            background: #fff8f0;
+            color: var(--text-dark);
+            border: 1.5px solid var(--accent-gold);
+            border-radius: 6px;
+            padding: 3px 8px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            max-width: 240px;
+        }
+        .bgm-bonus-pill {
+            background: #2e7d32;
+            color: #fff;
+            border: 1.5px solid #ffd27a;
+            border-radius: 14px;
+            padding: 2px 10px;
+            font-weight: bold;
+            font-size: 0.78rem;
+        }
+
+        /* 正式營業 HUD */
+        .day-hud {
+            width: 100%;
+            background: #efe2d1;
+            border: 2px solid var(--main-brick);
+            border-radius: 12px;
+            padding: 8px 14px;
+            margin-bottom: 10px;
+        }
+        .day-hud-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            font-weight: bold;
+            font-size: 0.88rem;
+            margin-bottom: 6px;
+        }
+        .day-badge {
+            background: var(--main-brick);
+            color: #fff8f0;
+            padding: 2px 11px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+        }
+        .tier-badge {
+            background: var(--accent-gold);
+            color: #fff;
+            padding: 2px 9px;
+            border-radius: 12px;
+            font-size: 0.76rem;
+            border: 1.5px solid var(--main-brick);
+        }
+        .wait-hint {
+            color: #b71c1c;
+            font-size: 0.8rem;
+            font-weight: bold;
+            animation: blink 1.4s ease-in-out infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .timer-wrap {
+            width: 100%;
+            height: 11px;
+            background: #d8c7b4;
+            border-radius: 6px;
+            border: 1.5px solid var(--main-brick);
+            overflow: hidden;
+        }
+        .timer-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #43a047, #fbc02d);
+            transition: width 0.2s linear, background 0.3s;
+        }
+        .timer-fill.danger {
+            background: linear-gradient(90deg, #e53935, #ff7043);
+        }
+        .day-selector-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            width: 100%;
+            margin-top: 10px;
+            max-height: 270px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .day-pill-btn {
+            padding: 7px 4px;
+            border: 2px solid var(--main-brick);
+            border-radius: 8px;
+            background: #fff;
+            font-weight: bold;
+            font-size: 0.82rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+        .day-pill-btn.current { background: var(--main-brick); color: #fff; }
+        .day-pill-btn.cleared { background: #e8f5e9; border-color: #2e7d32; color: #1b5e20; }
+        .day-pill-btn.locked { background: #e0d8cf; border-color: #a89888; color: #8c7c6c; cursor: not-allowed; }
+
+        .finger-prompt-box {
+            width: 100%;
+            background: #efe2d1;
+            border: 2px solid var(--main-brick);
+            border-radius: 10px;
+            padding: 6px 14px;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-size: 0.92rem;
+        }
+        .finger-name {
+            color: var(--main-brick);
+            font-size: 1rem;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .customer-box {
+            background: #fff;
+            border-radius: 12px;
+            border: 2px solid var(--main-brick);
+            padding: 7px 16px;
+            width: 100%;
+            text-align: center;
+            margin-bottom: 9px;
+            box-shadow: 2px 2px 0px rgba(140, 45, 25, 0.14);
+        }
+        .order-speech {
+            font-size: 1.08rem;
+            color: var(--main-brick);
+            font-weight: bold;
+        }
+
+        /* 昭和純喫茶情境舞台（完整高度＋精美餐點） */
+        .stage {
+            width: 100%;
+            height: 200px;
+            background-color: var(--olive-dark);
+            border: 3px solid var(--main-brick);
+            border-radius: 12px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 10px;
+            overflow: hidden;
+            padding-bottom: 18px;
+            box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
+        .cafe-bg-svg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        @keyframes warmGlow {
+            0%, 100% { opacity: 0.72; }
+            50% { opacity: 0.98; }
+        }
+        .lamp-glow { animation: warmGlow 3.2s ease-in-out infinite; }
+
+        .counter-top {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 34px;
+            background: linear-gradient(180deg, #8c4829 0%, #5e2c18 45%, #3d1c0f 100%);
+            border-top: 3px solid #2b130a;
+            z-index: 2;
+            box-shadow: inset 0 4px 8px rgba(255, 200, 130, 0.35);
+        }
+
+        .item-wrapper {
+            position: relative;
+            z-index: 3;
+            width: 180px;
+            height: 170px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            filter: drop-shadow(0 8px 10px rgba(15, 6, 2, 0.65));
+        }
+        .dish-svg {
+            width: 180px;
+            height: 170px;
+            overflow: visible;
+        }
+        .build-layer {
+            opacity: 0;
+            transform: translateY(12px) scale(0.95);
+            transform-box: fill-box;
+            transform-origin: center bottom;
+            transition: opacity 0.28s ease-out, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .build-layer.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        @keyframes dishPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.07); }
+            100% { transform: scale(1); }
+        }
+        .dish-done { animation: dishPop 0.38s ease; }
+        @keyframes steamRise {
+            0% { transform: translateY(6px); opacity: 0; }
+            40% { opacity: 0.85; }
+            100% { transform: translateY(-20px); opacity: 0; }
+        }
+        .steam-1 { animation: steamRise 2.2s ease-out infinite; }
+        .steam-2 { animation: steamRise 2.2s ease-out 0.7s infinite; }
+        .steam-3 { animation: steamRise 2.2s ease-out 1.4s infinite; }
+
+        /* 打字文字區 */
+        .target-word {
+            font-size: 1.5rem;
+            letter-spacing: 2.5px;
+            margin: 2px 0 8px 0;
+            font-weight: bold;
+            background: #fff;
+            padding: 6px 20px;
+            border-radius: 10px;
+            border: 2px dashed #d2b48c;
+            min-height: 44px;
+            text-align: center;
+            word-break: break-word;
+            max-width: 100%;
+        }
+        .target-word .matched { color: #2e7d32; text-decoration: underline; text-underline-offset: 4px; }
+        .target-word .unmatched { color: #9c8c7c; }
+
+        .text-input {
+            width: 84%;
+            padding: 9px 14px;
+            font-size: 1.12rem;
+            border: 3px solid var(--main-brick);
+            border-radius: 10px;
+            text-align: center;
+            outline: none;
+            background: #fff;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .text-input:focus { border-color: var(--accent-gold); box-shadow: 0 0 0 3px rgba(217,155,38,0.25); }
+        .feedback { height: 22px; margin-top: 5px; font-weight: bold; color: var(--main-brick); font-size: 0.88rem; }
+
+        /* 虛擬彩色指法鍵盤 */
+        .keyboard-guide {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            width: 100%;
+            max-width: 520px;
+            margin-top: 6px;
+            background: #e8d8c8;
+            padding: 9px;
+            border-radius: 10px;
+            border: 2px solid var(--main-brick);
+        }
+        .kb-row { display: flex; justify-content: center; gap: 5px; }
+        .key {
+            width: 40px; height: 34px;
+            background: #fff8f0;
+            border: 2px solid var(--main-brick);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 2px 0 var(--main-brick);
+            transition: all 0.08s;
+        }
+        .fp-l-pinky { background-color: var(--l-pinky) !important; }
+        .fp-l-ring { background-color: var(--l-ring) !important; }
+        .fp-l-middle { background-color: var(--l-middle) !important; }
+        .fp-l-index { background-color: var(--l-index) !important; }
+        .fp-r-index { background-color: var(--r-index) !important; }
+        .fp-r-middle { background-color: var(--r-middle) !important; }
+        .fp-r-ring { background-color: var(--r-ring) !important; }
+        .fp-r-pinky { background-color: var(--r-pinky) !important; }
+        .key.active {
+            background: var(--accent-gold) !important;
+            color: #fff !important;
+            transform: translateY(-2px) scale(1.12);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.35);
+            border-color: var(--main-brick);
+            z-index: 5;
+        }
+
+        /* 音量滑桿樣式 */
+        .vol-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 14px 0;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        .vol-row input[type="range"] {
+            flex: 1;
+            accent-color: var(--main-brick);
+            cursor: pointer;
+        }
+        .vol-val { width: 42px; text-align: right; color: var(--main-brick); }
+
+        /* 黑膠唱片機選歌單與 4 軌音遊 */
+        .song-card {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            padding: 10px 14px;
+            background: #efe2d1;
+            border-radius: 10px;
+            border: 2px solid var(--main-brick);
+            margin-bottom: 8px;
+            box-shadow: 2px 2px 0 rgba(140,45,25,0.18);
+        }
+        .song-card.unlocked { background: #eef7ee; border-color: #2e7d32; }
+        .song-card-info { flex: 1; min-width: 220px; }
+        .song-title { font-size: 0.98rem; font-weight: bold; color: var(--main-brick); }
+        .song-meta { font-size: 0.78rem; color: #5c402d; margin-top: 3px; line-height: 1.4; }
+        .song-badge {
+            display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 0.72rem;
+            font-weight: bold; margin-left: 4px; border: 1px solid var(--main-brick);
+            background: #fff8f0; color: var(--main-brick);
+        }
+        .song-badge.diff { background: #5c3a21; color: #ffd27a; border-color: #362212; }
+        .song-badge.bonus { background: var(--accent-gold); color: #fff; }
+        .song-badge.ok { background: #2e7d32; color: #fff; border-color: #1b5e20; }
+        .song-card-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+        .rhythm-header {
+            width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 10px; background: #362212; color: #fff8f0; padding: 10px 16px;
+            border-radius: 12px; border: 2px solid var(--accent-gold); margin-bottom: 10px;
+        }
+        .vinyl-record {
+            width: 52px; height: 52px;
+            background: repeating-radial-gradient(#111 0, #111 3px, #282828 4px, #111 6px);
+            border-radius: 50%; border: 3px solid var(--accent-gold);
+            display: flex; align-items: center; justify-content: center;
+            animation: spin 2.2s linear infinite paused; flex-shrink: 0;
+        }
+        .vinyl-record.playing { animation-play-state: running; }
+        .vinyl-center { width: 16px; height: 16px; background: var(--main-brick); border-radius: 50%; border: 2px solid var(--accent-gold); }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .rhythm-stats { display: flex; flex-wrap: wrap; gap: 12px; font-weight: bold; font-size: 0.9rem; }
+        .rhythm-goal-bar {
+            width: 100%; background: #efe2d1; border: 2px solid var(--main-brick); border-radius: 8px;
+            padding: 5px 12px; margin-bottom: 8px; display: flex; flex-wrap: wrap;
+            justify-content: space-between; gap: 6px; font-size: 0.82rem; font-weight: bold;
+        }
+        .rhythm-track {
+            width: 100%; height: 260px;
+            background: linear-gradient(180deg, #1a120d 0%, #2d1e15 100%);
+            border-radius: 12px; border: 3px solid var(--main-brick);
+            position: relative; overflow: hidden;
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+        }
+        .lane { position: relative; border-right: 1px dashed rgba(217,155,38,0.22); }
+        .lane:last-child { border-right: none; }
+        .hit-line { position: absolute; bottom: 42px; left: 0; width: 100%; height: 8px; background: rgba(217, 155, 38, 0.85); box-shadow: 0 0 12px var(--accent-gold); z-index: 2; }
+        .lane-key-label { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); color: rgba(255,248,240,0.5); font-size: 0.8rem; font-weight: bold; }
+        .r-note {
+            position: absolute; left: 50%; transform: translateX(-50%);
+            width: 48px; height: 48px; background: #fff8f0; border: 3.5px solid var(--accent-gold);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem; font-weight: bold; color: var(--main-brick);
+            box-shadow: 0 0 12px rgba(217,155,38,0.65); z-index: 3; text-transform: uppercase;
+        }
+        .judge-pop {
+            position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%);
+            font-size: 1.9rem; font-weight: bold; pointer-events: none; z-index: 10;
+            text-shadow: 2px 2px 0 #000; opacity: 0; transition: opacity 0.25s, transform 0.25s;
+        }
+        .judge-pop.show { opacity: 1; transform: translate(-50%, -65%) scale(1.1); }
+        .rhythm-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; justify-content: center; }
+
+        .btn {
+            background: var(--accent-gold); border: 2px solid var(--main-brick);
+            padding: 8px 16px; color: #fff; font-weight: bold; border-radius: 8px;
+            cursor: pointer; font-size: 0.9rem; box-shadow: 0 3px 0 var(--main-brick);
+        }
+        .btn:active { transform: translateY(2px); box-shadow: none; }
+        .btn-secondary { background: #e8d8c8; color: var(--text-dark); }
+        .btn-danger { background: var(--main-brick); color: #fff; }
+        .btn-success { background: #2e7d32; border-color: #1b5e20; color: #fff; box-shadow: 0 3px 0 #1b5e20; }
+        .btn:disabled { background: #ccc; border-color: #999; color: #666; cursor: not-allowed; box-shadow: none; }
+
+        .record-list { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; background: #fff; }
+        .record-list th, .record-list td { border: 2px solid var(--main-brick); padding: 8px; text-align: center; }
+        .record-list th { background: #e8d8c8; color: var(--main-brick); }
+
+        /* 彈窗 Modal */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(34, 18, 10, 0.82); display: none; align-items: center; justify-content: center;
+            z-index: 1000; backdrop-filter: blur(2px); padding: 14px;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal-card {
+            background: var(--card-bg); border: 4px solid var(--main-brick); border-radius: 16px;
+            box-shadow: 8px 8px 0px var(--main-brick), inset 0 0 0 4px var(--accent-gold);
+            padding: 22px 24px; width: 100%; max-width: 520px; text-align: center;
+        }
+        .modal-card h2 { color: var(--main-brick); margin-top: 0; font-size: 1.4rem; }
+        .nickname-input {
+            width: 85%; padding: 10px 14px; font-size: 1.05rem; border: 2px solid var(--main-brick);
+            border-radius: 8px; text-align: center; margin: 12px 0; outline: none; background: #fff;
+        }
+        .modal-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+
+        /* 前置小動畫 */
+        .intro-scene {
+            width: 100%; height: 210px; background: #2b1d14; border: 3px solid var(--main-brick);
+            border-radius: 12px; position: relative; overflow: hidden; margin-bottom: 12px;
+            box-shadow: inset 0 0 24px rgba(0,0,0,0.45);
+        }
+        .intro-slide-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.65s ease; pointer-events: none; }
+        .intro-slide-layer.active { opacity: 1; }
+        @keyframes keyFloat { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-7px) rotate(3deg); } }
+        .anim-key { transform-origin: 240px 115px; animation: keyFloat 2.8s ease-in-out infinite; }
+        .anim-vinyl { transform-origin: 350px 132px; animation: spin 3s linear infinite; }
+        .intro-text { min-height: 48px; font-size: 1rem; font-weight: bold; line-height: 1.55; color: var(--text-dark); margin-bottom: 8px; }
+        .intro-progress-bar { width: 100%; height: 8px; background: #e8d8c8; border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+        .intro-progress-fill { height: 100%; width: 0%; background: var(--accent-gold); transition: width 0.15s linear; }
+        .intro-dots { display: flex; gap: 8px; justify-content: center; margin-bottom: 8px; }
+        .intro-dot { width: 10px; height: 10px; border-radius: 50%; background: #d6c3af; border: 1.5px solid var(--main-brick); cursor: pointer; transition: all 0.2s ease; }
+        .intro-dot.active { background: var(--accent-gold); width: 24px; border-radius: 6px; }
+        .intro-kb-hint {
+            display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: bold;
+            color: #6e4f3a; background: #efe2d1; border: 1.5px dashed var(--main-brick);
+            border-radius: 20px; padding: 3px 12px; margin-bottom: 8px;
+        }
+        .kbd-key {
+            display: inline-block; padding: 1px 6px; font-size: 0.8rem;
+            font-family: 'Courier New', Courier, monospace; font-weight: bold; color: var(--main-brick);
+            background: #fff8f0; border: 1.5px solid var(--main-brick); border-radius: 4px;
+            box-shadow: 0 2px 0 var(--main-brick);
+        }
+
+        /* 窄螢幕響應式折疊 */
+        @media (max-width: 980px) {
+            .app-layout { grid-template-columns: 1fr; }
+            .side-card { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+            .side-title { width: 100%; }
+            .stage-btn, .btn-side { width: auto; flex: 1 1 130px; }
+            .stat-box { flex: 1 1 90px; }
+            .tab-btn { padding: 7px 14px; font-size: 0.84rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. 暱稱登入視窗 -->
+    <div class="modal-overlay show" id="login-modal">
+        <div class="modal-card">
+            <h2>～歡迎光臨 英打喫茶店～</h2>
+            <p style="font-size:0.92rem; line-height:1.55;">
+                請輸入你的<strong>店長名稱</strong>來開始或繼續遊戲！<br>
+                <small style="color:#7d5a44;">系統會自動從 Google 試算表讀取該名稱的最新雲端進度</small>
+            </p>
+            <input type="text" id="nickname-input" class="nickname-input" placeholder="請輸入名稱 " maxlength="14">
+            <div class="modal-btns">
+                <button class="btn" id="confirm-login-btn">確認並開始</button>
+                <button class="btn btn-secondary" id="guest-login-btn">訪客模式</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 音量調整選單 -->
+    <div class="modal-overlay" id="volume-modal">
+        <div class="modal-card" style="max-width:400px;">
+            <h2> 音量設定</h2>
+            <div class="vol-row">
+                <span>背景音樂</span>
+                <input type="range" id="bgm-vol-slider" min="0" max="100" value="70">
+                <span class="vol-val" id="bgm-vol-val">70%</span>
+            </div>
+            <div class="vol-row">
+                <span>按鍵音效</span>
+                <input type="range" id="sfx-vol-slider" min="0" max="100" value="80">
+                <span class="vol-val" id="sfx-vol-val">80%</span>
+            </div>
+            <div class="modal-btns">
+                <button class="btn" id="close-volume-btn">完成</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. 暫停視窗 -->
+    <div class="modal-overlay" id="pause-modal">
+        <div class="modal-card" style="max-width:380px;">
+            <h2> 遊戲暫停中</h2>
+            <p style="font-size:0.92rem; color:#6e503c;">計時已暫停。點擊下方按鈕或再按一次 <strong>空白鍵</strong> 即可繼續！</p>
+            <div class="modal-btns">
+                <button class="btn btn-success" id="resume-btn">繼續遊戲</button>
+                <button class="btn btn-secondary" id="pause-restart-btn">重玩本日</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. 精美 SVG 分鏡前置小動畫 -->
+    <div class="modal-overlay" id="intro-modal">
+        <div class="modal-card">
+            <h2 style="margin-bottom:8px;">英打喫茶店繼承物語</h2>
+            <div class="intro-scene">
+                <div class="intro-slide-layer active" id="slide-0">
+                    <svg viewBox="0 0 480 220" width="100%" height="100%">
+                        <defs>
+                            <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3c2638"/><stop offset="55%" stop-color="#a8553b"/><stop offset="100%" stop-color="#e89a56"/></linearGradient>
+                            <radialGradient id="keyGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffe7a3" stop-opacity="0.8"/><stop offset="100%" stop-color="#e89a56" stop-opacity="0"/></radialGradient>
+                        </defs>
+                        <rect width="480" height="220" fill="url(#duskSky)"/>
+                        <circle cx="385" cy="70" r="36" fill="#ffd88f" opacity="0.65"/>
+                        <rect x="0" y="155" width="480" height="65" fill="#4a2618"/>
+                        <rect x="0" y="152" width="480" height="6" fill="#7d442a"/>
+                        <g transform="translate(155, 82) rotate(-6)">
+                            <rect width="170" height="104" rx="6" fill="#f7ecd8" stroke="#6e3a23" stroke-width="3"/>
+                            <path d="M0,4 L85,62 L170,4" fill="#efe0c2" stroke="#6e3a23" stroke-width="2.5"/>
+                            <circle cx="85" cy="60" r="13" fill="#8c2d19" stroke="#5c1a0c" stroke-width="2"/>
+                            <text x="85" y="64" text-anchor="middle" fill="#ffd88f" font-size="11" font-weight="bold">茶</text>
+                        </g>
+                        <circle cx="240" cy="115" r="56" fill="url(#keyGlow)"/>
+                        <g class="anim-key">
+                            <circle cx="195" cy="115" r="18" fill="none" stroke="#e5b340" stroke-width="7"/>
+                            <circle cx="195" cy="115" r="18" fill="none" stroke="#7a4c0b" stroke-width="2"/>
+                            <rect x="213" y="111" width="76" height="8" rx="3" fill="#e5b340" stroke="#7a4c0b" stroke-width="1.5"/>
+                            <rect x="266" y="119" width="7" height="14" fill="#e5b340" stroke="#7a4c0b" stroke-width="1.5"/>
+                            <rect x="279" y="119" width="7" height="10" fill="#e5b340" stroke="#7a4c0b" stroke-width="1.5"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="intro-slide-layer" id="slide-1">
+                    <svg viewBox="0 0 480 220" width="100%" height="100%">
+                        <defs>
+                            <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e2430"/><stop offset="100%" stop-color="#3c2c2c"/></linearGradient>
+                            <radialGradient id="winWarm" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffd98a" stop-opacity="0.9"/><stop offset="100%" stop-color="#a85525" stop-opacity="0.2"/></radialGradient>
+                        </defs>
+                        <rect width="480" height="220" fill="url(#nightSky)"/>
+                        <rect x="90" y="54" width="300" height="146" fill="#d9c6ad" stroke="#4a2618" stroke-width="4"/>
+                        <rect x="78" y="48" width="324" height="26" rx="4" fill="#8c2d19" stroke="#3d1c0f" stroke-width="3"/>
+                        <path d="M108,48 L128,48 L128,74 L108,74 Z M158,48 L178,48 L178,74 L158,74 Z M208,48 L228,48 L228,74 L208,74 Z M258,48 L278,48 L278,74 L258,74 Z M308,48 L328,48 L328,74 L308,74 Z M358,48 L378,48 L378,74 L358,74 Z" fill="#fff8f0"/>
+                        <rect x="120" y="96" width="130" height="72" fill="#4a2618" stroke="#2b130a" stroke-width="3"/>
+                        <rect x="128" y="104" width="114" height="56" fill="url(#winWarm)"/>
+                        <rect x="282" y="96" width="76" height="104" fill="#5e2c18" stroke="#2b130a" stroke-width="3"/>
+                        <rect x="294" y="108" width="52" height="44" fill="url(#winWarm)"/>
+                        <rect x="195" y="16" width="90" height="26" rx="4" fill="#fff8f0" stroke="#8c2d19" stroke-width="2.5"/>
+                        <text x="240" y="34" text-anchor="middle" fill="#8c2d19" font-size="13" font-weight="bold">英打喫茶店</text>
+                        <rect x="0" y="198" width="480" height="22" fill="#3b2c22"/>
+                    </svg>
+                </div>
+                <div class="intro-slide-layer" id="slide-2">
+                    <svg viewBox="0 0 480 220" width="100%" height="100%">
+                        <rect width="480" height="220" fill="#2f3b2a"/>
+                        <rect x="0" y="40" width="480" height="122" fill="#c98e49"/>
+                        <rect x="150" y="54" width="180" height="82" fill="#dce7e2" stroke="#3d2113" stroke-width="4"/>
+                        <rect x="0" y="156" width="480" height="64" fill="#4a2618"/>
+                        <rect x="0" y="152" width="480" height="10" fill="#7d442a"/>
+                        <rect x="296" y="114" width="108" height="44" rx="5" fill="#5e2c18" stroke="#2b130a" stroke-width="2.5"/>
+                        <g class="anim-vinyl">
+                            <circle cx="350" cy="132" r="26" fill="#181818" stroke="#d99b26" stroke-width="2"/>
+                            <circle cx="350" cy="132" r="10" fill="#8c2d19"/>
+                            <circle cx="350" cy="132" r="2.5" fill="#fff8f0"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="intro-slide-layer" id="slide-3">
+                    <svg viewBox="0 0 480 220" width="100%" height="100%">
+                        <rect width="480" height="220" fill="#6b3e26"/>
+                        <rect x="130" y="74" width="220" height="92" rx="12" fill="#fff8f0" stroke="#8c2d19" stroke-width="6"/>
+                        <rect x="140" y="84" width="200" height="72" rx="7" fill="none" stroke="#d99b26" stroke-width="2.5"/>
+                        <text x="240" y="122" text-anchor="middle" fill="#8c2d19" font-size="30" font-weight="bold" letter-spacing="4">OPEN</text>
+                        <text x="240" y="146" text-anchor="middle" fill="#5c3a21" font-size="14" font-weight="bold" letter-spacing="2">英打喫茶店營業中</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="intro-dots">
+                <div class="intro-dot active" id="dot-0"></div>
+                <div class="intro-dot" id="dot-1"></div>
+                <div class="intro-dot" id="dot-2"></div>
+                <div class="intro-dot" id="dot-3"></div>
+            </div>
+            <div class="intro-progress-bar"><div class="intro-progress-fill" id="intro-fill"></div></div>
+            <div class="intro-text" id="intro-text"></div>
+            <div class="intro-kb-hint">提示：可按鍵盤 <span class="kbd-key">←</span> / <span class="kbd-key">→</span> 切換前／下一幕</div>
+            <div class="modal-btns">
+                <button class="btn btn-secondary" id="intro-prev-btn">← 上一幕</button>
+                <button class="btn btn-secondary" id="skip-intro-btn">跳過動畫</button>
+                <button class="btn btn-secondary" id="intro-next-btn">下一幕 →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. 詢問是否進入練習模式 -->
+    <div class="modal-overlay" id="practice-choice-modal">
+        <div class="modal-card">
+            <h2>是否準備開店營業？</h2>
+            <p style="font-size:0.95rem; line-height:1.6;">在正式迎接第 1 天的客人之前，要先進行 <strong>Stage 1～4 盲打指法練習</strong> 熟悉鍵盤位置嗎？</p>
+            <div class="modal-btns">
+                <button class="btn" id="choose-practice-btn">先去練習 (Stage 1~4)</button>
+                <button class="btn btn-danger" id="choose-shop-btn">直接開始正式營業 (Day 1~20)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. 單日營業結算視窗 -->
+    <div class="modal-overlay" id="day-result-modal">
+        <div class="modal-card">
+            <h2 id="day-result-title">本日營業結束！</h2>
+            <p id="day-result-body" style="font-size:0.95rem; line-height:1.65;"></p>
+            <div class="modal-btns" id="day-result-btns"></div>
+        </div>
+    </div>
+
+    <!-- 7. 跨天關卡選擇視窗 (20關) -->
+    <div class="modal-overlay" id="day-select-modal">
+        <div class="modal-card">
+            <h2>選擇營業天數 (Day 1 ~ Day 20)</h2>
+            <p style="font-size:0.85rem; color:#6e503c; margin-top:0;">每兩天提升一次難度（增加客數、拉長單字句子、調整倒數時間）</p>
+            <div class="day-selector-grid" id="day-selector-grid"></div>
+            <div class="modal-btns">
+                <button class="btn btn-secondary" id="close-day-select-btn">關閉</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. Stage 4 考核通過彈窗 -->
+    <div class="modal-overlay" id="victory-modal">
+        <div class="modal-card">
+            <h2>考核通過！實習結束</h2>
+            <p style="font-size:0.95rem; line-height:1.6;">恭喜您精通了基準鍵與英文單字打字！現在就正式掌舵《英打喫茶店》，挑戰 20 天營業關卡吧！</p>
+            <button class="btn" onclick="startFullGame()">進入 Day 1 正式營業！</button>
+        </div>
+    </div>
+
+    <!-- 9. 音遊單曲結算視窗 -->
+    <div class="modal-overlay" id="rhythm-result-modal">
+        <div class="modal-card">
+            <h2 id="rhythm-result-title">演奏結算</h2>
+            <p id="rhythm-result-body" style="font-size:0.95rem; line-height:1.65;"></p>
+            <div class="modal-btns">
+                <button class="btn" id="rhythm-res-replay-btn">再玩一次</button>
+                <button class="btn btn-danger" id="rhythm-res-back-btn">返回選歌單</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 正中央招牌 -->
+    <div class="top-sign-wrap">
+        <div class="signboard">
+            <h1>英打喫茶店</h1>
+            <div class="subtitle">SHOWA TYPING KISSATEN</div>
+        </div>
+    </div>
+
+    <!-- 營業選單：已移至介面上方 -->
+    <div class="top-nav-wrap">
+        <div class="tab-buttons" id="tab-buttons" style="display: none;">
+            <button class="tab-btn active" id="btn-cafe">喫茶店經營</button>
+            <button class="tab-btn" id="btn-music">黑膠唱片與音遊</button>
+            <button class="tab-btn" id="btn-records">本次遊玩紀錄</button>
+        </div>
+    </div>
+
+    <!-- 三欄式主畫面 -->
+    <div class="app-layout">
+        <!-- 左邊欄：關卡選擇 -->
+        <aside class="side-card">
+            <div class="side-title">關卡選擇</div>
+            <button class="stage-btn active" id="btn-s1" onclick="selectStage(1)">Stage 1<br><small>左手基準</small></button>
+            <button class="stage-btn" id="btn-s2" onclick="selectStage(2)">Stage 2<br><small>右手基準</small></button>
+            <button class="stage-btn" id="btn-s3" onclick="selectStage(3)">Stage 3<br><small>左右混合</small></button>
+            <button class="stage-btn" id="btn-s4" onclick="selectStage(4)">Stage 4<br><small>大師單字</small></button>
+            <button class="stage-btn final-shop" id="btn-s5" onclick="selectStage(5)">正式營業<br><small>Day 1 ~ 20</small></button>
+        </aside>
+
+        <!-- 中間欄：主遊戲舞台 -->
+        <main class="game-container">
+            <div class="awning"></div>
+            <div class="game-body">
+                <!-- 面板一：練習 / 正式營業 20 天 -->
+                <div id="cafe-panel" class="game-panel active">
+                    <div class="bgm-bar" id="bgm-bar" style="display:none;">
+                        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                            <strong>店內播放：</strong>
+                            <select id="bgm-select"></select>
+                            <button class="btn-mini" id="bgm-toggle-btn">播放</button>
+                        </div>
+                        <span class="bgm-bonus-pill" id="bgm-bonus-pill">營業額加成: +0%</span>
+                    </div>
+
+                    <div class="finger-prompt-box" id="prompt-box">
+                        請使用手指：<span class="finger-name" id="finger-hint">左手小指</span>
+                        （進度：<span id="stage-progress">0/10</span>）
+                    </div>
+
+                    <div class="day-hud" id="day-hud" style="display:none;">
+                        <div class="day-hud-top">
+                            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                                <span class="day-badge" id="day-badge">DAY 1 / 20</span>
+                                <span class="tier-badge" id="tier-badge">階級 1 悠閒開店</span>
+                                <span class="wait-hint" id="wait-start-hint" style="display:none;">按下第一個鍵盤後開始倒數！</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <span>客人: <strong id="day-cust-progress">0/3</strong></span>
+                                <span>剩餘: <strong id="day-timer-text">55s</strong></span>
+                                <button class="btn-mini" style="background:#8c2d19;" id="pause-btn"> 暫停</button>
+                                <button class="btn-mini" style="background:#7d5a44;" id="open-day-select-btn">選天數</button>
+                            </div>
+                        </div>
+                        <div class="timer-wrap"><div class="timer-fill" id="day-timer-fill"></div></div>
+                    </div>
+
+                    <div class="customer-box" id="customer-box">
+                        <span style="font-size:0.84rem; color:#7d5a44;">顧客點餐：</span>
+                        <span class="order-speech" id="customer-order">Melon Soda (冰淇淋蘇打)</span>
+                    </div>
+
+                    <!-- 昭和喫茶店背景舞台（完整還原精緻餐點動畫） -->
+                    <div class="stage" id="stage">
+                        <svg class="cafe-bg-svg" viewBox="0 0 740 215" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#ffd27a" stop-opacity="0.95"/>
+                                    <stop offset="45%" stop-color="#f08a30" stop-opacity="0.45"/>
+                                    <stop offset="100%" stop-color="#f08a30" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="winLight" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#e8f1ee"/>
+                                    <stop offset="100%" stop-color="#c4d3cb"/>
+                                </linearGradient>
+                                <pattern id="greenTile" width="24" height="12" patternUnits="userSpaceOnUse">
+                                    <rect width="24" height="12" fill="#233329" stroke="#18241d" stroke-width="1"/>
+                                    <line x1="12" y1="0" x2="12" y2="12" stroke="#18241d" stroke-width="1"/>
+                                </pattern>
+                            </defs>
+                            <rect x="0" y="0" width="740" height="42" fill="#323d2c"/>
+                            <rect x="0" y="40" width="740" height="5" fill="#232b1e"/>
+                            <rect x="0" y="45" width="225" height="140" fill="#c98e49"/>
+                            <rect x="515" y="45" width="225" height="140" fill="#d49d56"/>
+                            <line x1="225" y1="45" x2="225" y2="185" stroke="#4a2618" stroke-width="6"/>
+                            <line x1="515" y1="45" x2="515" y2="185" stroke="#4a2618" stroke-width="6"/>
+                            <rect x="225" y="45" width="290" height="140" fill="#6b3e26"/>
+                            <rect x="275" y="84" width="190" height="92" fill="url(#winLight)" stroke="#3d2113" stroke-width="5"/>
+                            <line x1="370" y1="84" x2="370" y2="176" stroke="#3d2113" stroke-width="4"/>
+                            <path d="M275,84 Q305,118 282,176 L275,176 Z" fill="#6e232e" opacity="0.9"/>
+                            <path d="M465,84 Q438,118 458,176 L465,176 Z" fill="#6e232e" opacity="0.9"/>
+                            <rect x="0" y="98" width="210" height="90" fill="url(#greenTile)"/>
+                            <rect x="0" y="52" width="200" height="46" fill="#4a2618" stroke="#2b130a" stroke-width="3"/>
+                            <rect x="18" y="64" width="24" height="22" rx="3" fill="#fff5e6" stroke="#362212" stroke-width="1.5"/>
+                            <rect x="54" y="64" width="24" height="22" rx="3" fill="#d99b26" stroke="#362212" stroke-width="1.5"/>
+                            <circle class="lamp-glow" cx="175" cy="62" r="46" fill="url(#lampGlow)"/>
+                            <path d="M148,58 Q158,44 175,46 Q192,44 202,58 Q190,64 175,60 Q160,64 148,58 Z" fill="#d9572a" stroke="#7a2410" stroke-width="1.5"/>
+                            <circle cx="175" cy="60" r="6" fill="#fff5cc"/>
+                            <circle class="lamp-glow" cx="315" cy="72" r="28" fill="url(#lampGlow)"/>
+                            <path d="M299,70 Q307,61 315,63 Q323,61 331,70 Q323,74 315,72 Q307,74 299,70 Z" fill="#e6733e" stroke="#7a2410" stroke-width="1.2"/>
+                            <circle cx="315" cy="72" r="4" fill="#fff5cc"/>
+                            <circle class="lamp-glow" cx="425" cy="72" r="28" fill="url(#lampGlow)"/>
+                            <path d="M409,70 Q417,61 425,63 Q433,61 441,70 Q433,74 425,72 Q417,74 409,70 Z" fill="#e6733e" stroke="#7a2410" stroke-width="1.2"/>
+                            <circle cx="425" cy="72" r="4" fill="#fff5cc"/>
+                        </svg>
+                        <div class="counter-top"></div>
+                        <div class="item-wrapper" id="stage-item"></div>
+                    </div>
+
+                    <div class="target-word" id="cafe-target"></div>
+                    <input type="text" class="text-input" id="cafe-input" placeholder="直接打英文（不限大小寫，空白鍵非題目空格時可暫停）..." autocomplete="off">
+                    <div class="feedback" id="cafe-feedback"></div>
+
+                    <div class="keyboard-guide">
+                        <div class="kb-row" id="kb-row-1"></div>
+                        <div class="kb-row" id="kb-row-2"></div>
+                        <div class="kb-row" id="kb-row-3"></div>
+                    </div>
+                </div>
+
+                <!-- 面板二：黑膠唱片選歌單 & 4 軌音遊 -->
+                <div id="music-panel" class="game-panel">
+                    <div id="shop-view" style="width: 100%;">
+                        <p style="text-align:center; font-weight:bold; color:#7d5a44; margin:0 0 10px 0; font-size:0.88rem;">
+                            昭和唱片行 & 點唱機選單  達成指定「分數」或「連擊 Combo」即可解鎖店內常駐播放與營業額加成！
+                        </p>
+                        <div id="song-list-container"></div>
+                    </div>
+
+                    <div id="music-view" style="display: none; width: 100%;">
+                        <div class="rhythm-header">
+                            <div style="display:flex; align-items:center; gap:12px;">
+                                <div class="vinyl-record" id="vinyl"><div class="vinyl-center"></div></div>
+                                <div>
+                                    <div style="font-weight:bold; color:#ffd27a; font-size:0.98rem;" id="r-song-title">Neon Shibuya</div>
+                                    <div style="font-size:0.78rem; opacity:0.85;" id="r-song-meta">City Pop  116 BPM  01:15</div>
+                                </div>
+                            </div>
+                            <div class="rhythm-stats">
+                                <div>剩餘: <span id="r-time">75s</span></div>
+                                <div>得分: <span id="r-score">0</span></div>
+                                <div>連擊: <span id="r-combo">0</span></div>
+                            </div>
+                        </div>
+
+                        <div class="rhythm-goal-bar">
+                            <span id="r-key-hint" style="color:#5c3a21;">指法範圍：a s d f g h j k l</span>
+                            <span id="r-goal-text">常駐條件：得分  600 或 Combo  6</span>
+                            <span id="r-bonus-text" style="color:#2e7d32;">解鎖加成：+10% 營業額</span>
+                        </div>
+
+                        <div class="rhythm-track" id="rhythm-track">
+                            <div class="lane" id="lane-0"><div class="lane-key-label">第 1 軌</div></div>
+                            <div class="lane" id="lane-1"><div class="lane-key-label">第 2 軌</div></div>
+                            <div class="lane" id="lane-2"><div class="lane-key-label">第 3 軌</div></div>
+                            <div class="lane" id="lane-3"><div class="lane-key-label">第 4 軌</div></div>
+                            <div class="hit-line"></div>
+                            <div class="judge-pop" id="judge-pop"></div>
+                        </div>
+
+                        <div class="rhythm-controls">
+                            <button class="btn" id="r-start-btn">開始播放音遊</button>
+                            <button class="btn btn-secondary" id="r-pause-btn" disabled> 暫停</button>
+                            <button class="btn btn-secondary" id="r-stop-btn" disabled>停止並結算</button>
+                            <button class="btn btn-danger" id="r-back-btn">← 返回選歌單</button>
+                        </div>
+                        <div class="feedback" id="music-feedback" style="text-align:center;"></div>
+                    </div>
+                </div>
+
+                <!-- 面板三：本次遊玩紀錄表 -->
+                <div id="records-panel" class="game-panel">
+                    <h3 style="margin:0 0 6px 0; color:var(--main-brick);">本次遊玩紀錄</h3>
+                    <p style="font-size:0.86rem; margin:0 0 10px 0; color:#666;">本遊戲已關閉本機自動存檔；結束前請點擊右側「 同步雲端」存檔，下次輸入相同暱稱即可自動讀取接續遊玩。</p>
+                    <table class="record-list">
+                        <thead>
+                            <tr><th>玩家暱稱</th><th>最高營業日</th><th>營業額</th><th>接待數</th><th>音遊高分</th><th>正確率</th></tr>
+                        </thead>
+                        <tbody id="records-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- 右邊欄：儀表板與工具按鈕 -->
+        <aside class="side-card">
+            <div class="side-title">店長儀表板</div>
+            <div class="stat-box">
+                <div class="stat-label">目前店長</div>
+                <div class="stat-value" id="player-name">訪客</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">累積營業額</div>
+                <div class="stat-value"><span id="money">0</span> 元</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">打字正確率</div>
+                <div class="stat-value"><span id="accuracy">100</span>%</div>
+            </div>
+            <button class="btn-side" style="background:#5c3a21;" id="open-volume-btn"> 音量設定</button>
+            <button class="btn-side" id="switch-user-btn">切換店長暱稱</button>
+            <button class="btn-side" style="background:#2e7d32; border-color:#1b5e20; box-shadow:0 2.5px 0 #1b5e20;" id="gdrive-sync-btn"> 同步雲端</button>
+        </aside>
+    </div>
+
+    <script>
+        const MAX_DAYS = 20;
+        const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwRSfR8EKxjoxhwKmHlQ9VM4QBPjbarWBx3a5sjve6dTHilb9De5FqjMLNNoTuvunSrOg/exec";
+
+        const SONGS = [
+            {
+                id: 'neon_shibuya', title: 'Neon Shibuya ', difficulty: '★☆☆☆☆',
+                keyPool: 'asdfghjkl', keyLabel: '中排 9 鍵 (a~l)', spawnMs: 1150, fallSpeed: 1.45, durationSec: 75, bpm: 116,
+                price: 0, bonusPct: 10, reqScore: 600, reqCombo: 6,
+                chords: [[261.63,329.63,392.00,493.88],[220.00,261.63,329.63,392.00],[293.66,349.23,440.00,523.25],[196.00,246.94,293.66,349.23]],
+                bass: [130.81,130.81,164.81,146.83,110.00,110.00,130.81,123.47,146.83,146.83,174.61,164.81,98.00,123.47,146.83,123.47],
+                melody: [523.25,0,587.33,659.25,587.33,0,493.88,392.00,440.00,0,523.25,659.25,587.33,523.25,493.88,0]
+            },
+            {
+                id: 'harbor_breeze', title: 'Harbor Breeze ',  difficulty: '★★☆☆☆',
+                keyPool: 'qwertyuiopasdfghjkl', keyLabel: '上排＋中排 (q~p、a~l)', spawnMs: 1020, fallSpeed: 1.6, durationSec: 80, bpm: 104,
+                price: 35000, bonusPct: 15, reqScore: 800, reqCombo: 8,
+                chords: [[293.66,369.99,440.00,554.37],[246.94,293.66,369.99,440.00],[261.63,329.63,392.00,493.88],[220.00,277.18,329.63,392.00]],
+                bass: [146.83,0,146.83,185.00,123.47,0,123.47,146.83,130.81,0,164.81,146.83,110.00,138.59,164.81,138.59],
+                melody: [587.33,659.25,739.99,0,659.25,587.33,493.88,0,523.25,659.25,587.33,493.88,440.00,0,554.37,0]
+            },
+            {
+                id: 'ginza_velvet', title: 'Ginza Velvet ',  difficulty: '★★★☆☆',
+                keyPool: 'zxcvbnmasdfghjkl', keyLabel: '下排＋中排 (z~m、a~l)', spawnMs: 920, fallSpeed: 1.75, durationSec: 90, bpm: 94,
+                price: 75000, bonusPct: 20, reqScore: 1000, reqCombo: 10,
+                chords: [[349.23,440.00,523.25,659.25],[329.63,392.00,493.88,587.33],[293.66,349.23,440.00,523.25],[261.63,329.63,392.00,493.88]],
+                bass: [87.31,0,110.00,130.81,82.41,0,98.00,123.47,146.83,0,130.81,110.00,130.81,0,146.83,123.47],
+                melody: [659.25,0,587.33,523.25,493.88,523.25,0,392.00,440.00,523.25,659.25,0,523.25,493.88,440.00,0]
+            },
+            {
+                id: 'showa_sunset', title: 'Showa Sunset ', difficulty: '★★★★☆',
+                keyPool: 'abcdefghijklmnopqrstuvwxyz', keyLabel: '全字母 (a~z慢速少次)', spawnMs: 1380, fallSpeed: 1.38, durationSec: 70, bpm: 122,
+                price: 120000, bonusPct: 25, reqScore: 1100, reqCombo: 10,
+                chords: [[220.00,261.63,329.63,392.00],[293.66,349.23,440.00,523.25],[196.00,246.94,293.66,349.23],[261.63,329.63,392.00,493.88]],
+                bass: [110.00,220.00,110.00,196.00,146.83,293.66,146.83,130.81,98.00,196.00,98.00,123.47,130.81,261.63,196.00,164.81],
+                melody: [523.25,659.25,587.33,523.25,659.25,0,783.99,659.25,587.33,493.88,523.25,0,659.25,587.33,523.25,0]
+            },
+            {
+                id: 'midnight_kissaten', title: 'Midnight Kissaten ', difficulty: '★★★★★',
+                keyPool: 'abcdefghijklmnopqrstuvwxyz', keyLabel: '全字母 (a~z密集高速)', spawnMs: 680, fallSpeed: 2.1, durationSec: 95, bpm: 110,
+                price: 190000, bonusPct: 35, reqScore: 1500, reqCombo: 15,
+                chords: [[311.13,392.00,466.16,587.33],[261.63,311.13,392.00,466.16],[349.23,415.30,523.25,622.25],[233.08,293.66,349.23,415.30]],
+                bass: [155.56,155.56,196.00,174.61,130.81,130.81,155.56,146.83,174.61,174.61,207.65,196.00,116.54,146.83,174.61,155.56],
+                melody: [622.25,0,698.46,783.99,698.46,622.25,523.25,0,587.33,698.46,783.99,698.46,622.25,523.25,466.16,0]
+            }
+        ];
+
+        const fingerMap = {
+            'a':{name:'左手小指',class:'fp-l-pinky'},'q':{name:'左手小指',class:'fp-l-pinky'},'z':{name:'左手小指',class:'fp-l-pinky'},
+            's':{name:'左手無名指',class:'fp-l-ring'},'w':{name:'左手無名指',class:'fp-l-ring'},'x':{name:'左手無名指',class:'fp-l-ring'},
+            'd':{name:'左手中指',class:'fp-l-middle'},'e':{name:'左手中指',class:'fp-l-middle'},'c':{name:'左手中指',class:'fp-l-middle'},
+            'f':{name:'左手食指',class:'fp-l-index'},'g':{name:'左手食指',class:'fp-l-index'},'r':{name:'左手食指',class:'fp-l-index'},'t':{name:'左手食指',class:'fp-l-index'},'v':{name:'左手食指',class:'fp-l-index'},'b':{name:'左手食指',class:'fp-l-index'},
+            'j':{name:'右手食指',class:'fp-r-index'},'h':{name:'右手食指',class:'fp-r-index'},'u':{name:'右手食指',class:'fp-r-index'},'y':{name:'右手食指',class:'fp-r-index'},'m':{name:'右手食指',class:'fp-r-index'},'n':{name:'右手食指',class:'fp-r-index'},
+            'k':{name:'右手中指',class:'fp-r-middle'},'i':{name:'右手中指',class:'fp-r-middle'},
+            'l':{name:'右手無名指',class:'fp-r-ring'},'o':{name:'右手無名指',class:'fp-r-ring'},
+            ';':{name:'右手小指',class:'fp-r-pinky'},'p':{name:'右手小指',class:'fp-r-pinky'}
+        };
+
+        const stages = {
+            1: { name: "Stage 1: 左手基準鍵", req: 10, items: ["a f s d","f a d s","s d a f","a s d f","d f a s","f s a d","s a d f","d a f s","a d s f","f d s a"] },
+            2: { name: "Stage 2: 右手基準鍵", req: 10, items: ["j k l ;","; l k j","k j ; l","j l k ;","l k j ;","; k j l","k ; l j","l j k ;","j ; k l","; j l k"] },
+            3: { name: "Stage 3: 左右手混合", req: 10, items: ["a j s k","d l f ;","f j d k","a ; s l","j a k s","l d ; f","f ; d l","s k a j","ask","dad"] },
+            4: { name: "Stage 4: 大師單字", req: 10, items: [] }
+        };
+
+        const dayConfigs = [
+            { day: 1, tier: 1, label: "階級 1 悠閒開店", customers: 3, timeLimit: 55, rewardMult: 1.0 },
+            { day: 2, tier: 1, label: "階級 1 悠閒開店", customers: 3, timeLimit: 50, rewardMult: 1.0 },
+            { day: 3, tier: 2, label: "階級 2 漸入佳境", customers: 4, timeLimit: 60, rewardMult: 1.15 },
+            { day: 4, tier: 2, label: "階級 2 漸入佳境", customers: 4, timeLimit: 55, rewardMult: 1.15 },
+            { day: 5, tier: 3, label: "階級 3 午茶熱潮", customers: 5, timeLimit: 68, rewardMult: 1.3 },
+            { day: 6, tier: 3, label: "階級 3 午茶熱潮", customers: 5, timeLimit: 62, rewardMult: 1.3 },
+            { day: 7, tier: 4, label: "階級 4 口碑爆棚", customers: 6, timeLimit: 76, rewardMult: 1.5 },
+            { day: 8, tier: 4, label: "階級 4 口碑爆棚", customers: 6, timeLimit: 70, rewardMult: 1.5 },
+            { day: 9, tier: 5, label: "階級 5 排隊名店", customers: 6, timeLimit: 75, rewardMult: 1.7 },
+            { day: 10, tier: 5, label: "階級 5 排隊名店", customers: 7, timeLimit: 80, rewardMult: 1.7 },
+            { day: 11, tier: 6, label: "階級 6 昭和盛世", customers: 7, timeLimit: 82, rewardMult: 1.9 },
+            { day: 12, tier: 6, label: "階級 6 昭和盛世", customers: 7, timeLimit: 78, rewardMult: 1.9 },
+            { day: 13, tier: 7, label: "階級 7 霓虹夜茶", customers: 8, timeLimit: 88, rewardMult: 2.1 },
+            { day: 14, tier: 7, label: "階級 7 霓虹夜茶", customers: 8, timeLimit: 82, rewardMult: 2.1 },
+            { day: 15, tier: 8, label: "階級 8 老店傳奇", customers: 8, timeLimit: 86, rewardMult: 2.3 },
+            { day: 16, tier: 8, label: "階級 8 老店傳奇", customers: 9, timeLimit: 92, rewardMult: 2.3 },
+            { day: 17, tier: 9, label: "階級 9 當地名所", customers: 9, timeLimit: 90, rewardMult: 2.6 },
+            { day: 18, tier: 9, label: "階級 9 當地名所", customers: 9, timeLimit: 86, rewardMult: 2.6 },
+            { day: 19, tier: 10, label: "階級 10 百年老店", customers: 10, timeLimit: 98, rewardMult: 3.0 },
+            { day: 20, tier: 10, label: "階級 10 滿座祭典", customers: 10, timeLimit: 95, rewardMult: 3.5 }
+        ];
+
+        const orderPools = {
+            1: [{id:'tea',text:"tea",display:"Hot Tea (熱紅茶)",reward:2800},{id:'coffee',text:"coffee",display:"Hot Coffee (手沖熱咖啡)",reward:2800},{id:'soda',text:"soda",display:"Melon Soda (哈密瓜蘇打)",reward:3200},{id:'toast',text:"toast",display:"Thick Toast (奶油厚片吐司)",reward:3200}],
+            2: [{id:'latte',text:"latte",display:"Cafe Latte (香濃熱拿鐵)",reward:3500},{id:'pudding',text:"pudding",display:"Custard Pudding (手作布丁)",reward:3500},{id:'cocoa',text:"cocoa",display:"Hot Cocoa (熱可可歐蕾)",reward:3500},{id:'donut',text:"donut",display:"Sugar Donut (糖霜甜甜圈)",reward:3500}],
+            3: [{id:'pancake',text:"pancake",display:"Hot Pancake (經典熱鬆餅)",reward:4000},{id:'sundae',text:"sundae",display:"Berry Sundae (草莓聖代)",reward:4500},{id:'sandwich',text:"sandwich",display:"Egg Sandwich (雞蛋三明治)",reward:4500},{id:'waffle',text:"waffle",display:"Maple Waffle (楓糖格子鬆餅)",reward:4000}],
+            4: [{id:'matcha',text:"matcha latte",display:"Matcha Latte (宇治抹茶拿鐵)",reward:5000},{id:'icecoffee',text:"iced coffee",display:"Iced Coffee (特調冰咖啡)",reward:4500},{id:'grape_soda',text:"grape soda",display:"Grape Soda (昭和葡萄汽水)",reward:4500},{id:'jelly',text:"coffee jelly",display:"Coffee Jelly (鮮奶油咖啡凍)",reward:5000}],
+            5: [{id:'french_toast',text:"french toast",display:"French Toast (楓糖法式吐司)",reward:5500},{id:'shortcake',text:"shortcake",display:"Strawberry Shortcake (草莓鮮奶油蛋糕)",reward:5500},{id:'tiramisu',text:"tiramisu",display:"Tiramisu (經典提拉米蘇)",reward:5500},{id:'lemon_tea',text:"lemon tea",display:"Iced Lemon Tea (檸檬紅茶)",reward:5000}],
+            6: [{id:'napolitan',text:"napolitan",display:"Napolitan Pasta (拿坡里義大利麵)",reward:6500},{id:'omurice',text:"omurice",display:"Omurice (昭和滑蛋包飯)",reward:6500},{id:'curry',text:"curry rice",display:"Curry Rice (喫茶店牛肉咖哩)",reward:6500},{id:'katsu',text:"katsu sando",display:"Katsu Sando (厚切炸豬排三明治)",reward:7000}],
+            7: [{id:'soda',text:"melon cream soda",display:"Melon Cream Soda (冰淇淋哈密瓜蘇打)",reward:7500},{id:'pudding',text:"classic caramel pudding",display:"Classic Caramel Pudding (經典焦糖布丁)",reward:7500},{id:'icecoffee',text:"hand drip iced coffee",display:"Hand Drip Iced Coffee (手沖特調冰咖啡)",reward:7500},{id:'pancake',text:"warm butter pancake",display:"Warm Butter Pancake (現烤奶油熱鬆餅)",reward:7500}],
+            8: [{id:'sundae',text:"special strawberry sundae",display:"Special Strawberry Sundae (招牌草莓聖代)",reward:8500},{id:'napolitan',text:"showa napolitan pasta",display:"Showa Napolitan Pasta (昭和拿坡里義大利麵)",reward:8500},{id:'omurice',text:"fluffy ketchup omurice",display:"Fluffy Ketchup Omurice (滑嫩番茄蛋包飯)",reward:8500},{id:'matcha',text:"kyoto uji matcha latte",display:"Kyoto Uji Matcha Latte (京都宇治抹茶拿鐵)",reward:8500}],
+            9: [{id:'curry',text:"rich beef curry rice",display:"Rich Beef Curry Rice (濃厚牛肉咖哩飯)",reward:9500},{id:'shortcake',text:"fresh strawberry shortcake",display:"Fresh Strawberry Shortcake (現做草莓蛋糕)",reward:9500},{id:'french_toast',text:"maple syrup french toast",display:"Maple Syrup French Toast (楓糖法式吐司)",reward:9500},{id:'jelly',text:"espresso coffee jelly",display:"Espresso Coffee Jelly (濃縮鮮奶油咖啡凍)",reward:9500}],
+            10: [{id:'soda',text:"one melon cream soda please",display:"One Melon Cream Soda Please (來一杯冰淇淋汽水)",reward:11000},{id:'pudding',text:"grand caramel pudding set",display:"Grand Caramel Pudding Set (皇家焦糖布丁套餐)",reward:11500},{id:'katsu',text:"crispy katsu sando lunch",display:"Crispy Katsu Sando Lunch (酥脆炸豬排三明治)",reward:11500},{id:'tiramisu',text:"signature cafe tiramisu",display:"Signature Cafe Tiramisu (招牌咖啡提拉米蘇)",reward:11000}]
+        };
+
+        const stage4Pool = ["melon soda","caramel pudding","iced coffee","hot pancake","strawberry sundae","matcha latte","egg sandwich","french toast","lemon tea","napolitan","omurice","curry rice","katsu sando","coffee jelly","tiramisu","shortcake","sugar donut","maple waffle","hot cocoa","thick toast"];
+
+        // 完整還原所有精緻餐點分層 SVG 動畫！
+        function buildDishSvg(id) {
+            const dish = (inner) => `<svg class="dish-svg" viewBox="0 0 180 170" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+            switch (id) {
+                case 'soda': return dish(`
+                    <g class="build-layer" data-step="0"><ellipse cx="90" cy="156" rx="48" ry="9" fill="#d99b26" stroke="#362212" stroke-width="2.5"/><path d="M68,144 L112,144 L106,155 L74,155 Z" fill="#eaf5f2" stroke="#362212" stroke-width="2.5"/></g>
+                    <g class="build-layer" data-step="1"><path d="M54,54 L126,54 L114,144 L66,144 Z" fill="rgba(255,255,255,0.55)" stroke="#362212" stroke-width="3"/><path d="M66,118 L114,118 L112,142 L68,142 Z" fill="#1b5e20"/></g>
+                    <g class="build-layer" data-step="2"><path d="M59,70 L121,70 L114,120 L66,120 Z" fill="#43a047" opacity="0.92"/><circle cx="76" cy="108" r="3" fill="#fff" opacity="0.75"/><circle cx="102" cy="96" r="2.8" fill="#fff" opacity="0.8"/><circle cx="88" cy="126" r="2.2" fill="#fff" opacity="0.7"/></g>
+                    <g class="build-layer" data-step="3"><rect x="65" y="76" width="19" height="17" rx="3.5" fill="rgba(255,255,255,0.78)" stroke="#362212" stroke-width="1.6" transform="rotate(-12 74 84)"/><rect x="92" y="78" width="19" height="17" rx="3.5" fill="rgba(255,255,255,0.78)" stroke="#362212" stroke-width="1.6" transform="rotate(10 101 86)"/></g>
+                    <g class="build-layer" data-step="4"><circle cx="90" cy="52" r="22" fill="#fff8e1" stroke="#362212" stroke-width="2.5"/><path d="M72,56 Q90,68 108,56" fill="none" stroke="#d9c6a3" stroke-width="3"/><rect x="104" y="12" width="7" height="74" rx="2" fill="#d32f2f" stroke="#362212" stroke-width="2" transform="rotate(12 107 49)"/><circle cx="85" cy="30" r="8.5" fill="#e53935" stroke="#362212" stroke-width="2"/><path d="M85,22 Q88,12 96,10" fill="none" stroke="#2e7d32" stroke-width="2"/></g>`);
+                case 'grape_soda': return dish(`
+                    <g class="build-layer" data-step="0"><ellipse cx="90" cy="156" rx="48" ry="9" fill="#d99b26" stroke="#362212" stroke-width="2.5"/><path d="M68,144 L112,144 L106,155 L74,155 Z" fill="#eaf5f2" stroke="#362212" stroke-width="2.5"/></g>
+                    <g class="build-layer" data-step="1"><path d="M54,54 L126,54 L114,144 L66,144 Z" fill="rgba(255,255,255,0.55)" stroke="#362212" stroke-width="3"/></g>
+                    <g class="build-layer" data-step="2"><path d="M59,70 L121,70 L114,142 L66,142 Z" fill="#8e24aa" opacity="0.9"/><circle cx="76" cy="108" r="3" fill="#fff" opacity="0.75"/><circle cx="102" cy="96" r="2.8" fill="#fff" opacity="0.8"/></g>
+                    <g class="build-layer" data-step="3"><rect x="65" y="76" width="19" height="17" rx="3.5" fill="rgba(255,255,255,0.78)" stroke="#362212" stroke-width="1.6" transform="rotate(-10 74 84)"/></g>
+                    <g class="build-layer" data-step="4"><circle cx="90" cy="52" r="22" fill="#fff8f0" stroke="#362212" stroke-width="2.5"/><rect x="104" y="12" width="7" height="74" rx="2" fill="#d99b26" stroke="#362212" stroke-width="2" transform="rotate(12 107 49)"/><circle cx="85" cy="30" r="8" fill="#e53935" stroke="#362212" stroke-width="2"/></g>`);
+                case 'pudding': return dish(`
+                    <g class="build-layer" data-step="0"><ellipse cx="90" cy="152" rx="68" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/><ellipse cx="90" cy="152" rx="52" ry="7" fill="none" stroke="#d99b26" stroke-width="1.5"/></g>
+                    <g class="build-layer" data-step="1"><ellipse cx="90" cy="144" rx="46" ry="8" fill="#4e2618"/></g>
+                    <g class="build-layer" data-step="2"><path d="M48,140 L62,82 Q90,74 118,82 L132,140 Q90,149 48,140 Z" fill="#fbc02d" stroke="#362212" stroke-width="3"/></g>
+                    <g class="build-layer" data-step="3"><path d="M61,82 Q90,74 119,82 L121,98 Q114,108 106,96 Q98,110 90,96 Q82,110 74,96 Q66,106 59,96 Z" fill="#5d321c" stroke="#362212" stroke-width="2.5"/></g>
+                    <g class="build-layer" data-step="4"><path d="M72,80 Q74,58 90,58 Q106,58 108,80 Z" fill="#fff8f0" stroke="#362212" stroke-width="2.2"/><circle cx="90" cy="52" r="8.5" fill="#e53935" stroke="#362212" stroke-width="2"/></g>`);
+                case 'tea': case 'lemon_tea': return dish(`
+                    <g class="build-layer" data-step="0"><ellipse cx="90" cy="152" rx="64" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/><path d="M120,104 Q146,104 142,126 Q138,142 114,136" fill="none" stroke="#fff8f0" stroke-width="8"/><path d="M120,104 Q146,104 142,126 Q138,142 114,136" fill="none" stroke="#362212" stroke-width="2.5"/></g>
+                    <g class="build-layer" data-step="1"><path d="M50,90 L130,90 L120,144 Q90,152 60,144 Z" fill="#fff8f0" stroke="#362212" stroke-width="3"/></g>
+                    <g class="build-layer" data-step="2"><ellipse cx="90" cy="94" rx="35" ry="9" fill="${id==='lemon_tea'?'#d98a16':'#a83c1b'}" stroke="#362212" stroke-width="2"/></g>
+                    <g class="build-layer" data-step="3"><path d="M58,114 Q90,124 122,114" fill="none" stroke="#d99b26" stroke-width="3"/>${id==='lemon_tea'?'<circle cx="76" cy="92" r="10" fill="#fff176" stroke="#362212" stroke-width="1.6"/>':''}</g>
+                    <g class="build-layer" data-step="4"><path class="steam-1" d="M74,76 Q68,62 76,48" fill="none" stroke="#fff8f0" stroke-width="3" stroke-linecap="round"/><path class="steam-2" d="M90,72 Q96,58 88,44" fill="none" stroke="#fff8f0" stroke-width="3" stroke-linecap="round"/><path class="steam-3" d="M106,76 Q100,62 108,48" fill="none" stroke="#fff8f0" stroke-width="3" stroke-linecap="round"/></g>`);
+                case 'coffee': case 'latte': case 'cocoa': case 'matcha':
+                    const lc = id==='coffee'?'#3e2318':id==='latte'?'#a47148':id==='cocoa'?'#5d3420':'#558b2f';
+                    return dish(`
+                    <g class="build-layer" data-step="0"><ellipse cx="90" cy="152" rx="64" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/><path d="M122,98 Q148,98 144,122 Q140,140 116,134" fill="none" stroke="#fff8f0" stroke-width="8"/><path d="M122,98 Q148,98 144,122 Q140,140 116,134" fill="none" stroke="#362212" stroke-width="2.5"/></g>
+                    <g class="build-layer" data-step="1"><path d="M52,84 L128,84 L118,144 Q90,152 62,144 Z" fill="#fff8f0" stroke="#362212" stroke-width="3"/></g>
+                    <g class="build-layer" data-step="2"><ellipse cx="90" cy="88" rx="34" ry="8.5" fill="${lc}" stroke="#362212" stroke-width="2"/>${(id==='latte'||id==='matcha')?'<path d="M84,88 Q90,80 96,88 Q90,96 84,88 Z" fill="#fff8f0" opacity="0.9"/>':''}</g>
+                    <g class="build-layer" data-step="3"><path d="M58,110 Q90,120 122,110" fill="none" stroke="${lc}" stroke-width="3"/></g>
+                    <g class="build-layer" data-step="4"><path class="steam-1" d="M74,70 Q68,56 76,42" fill="none" stroke="#fff8f0" stroke-width="3" stroke-linecap="round"/><path class="steam-2" d="M90,66 Q96,52 88,38" fill="none" stroke="#fff8f0" stroke-width="3" stroke-linecap="round"/><path class="steam-3" d="M106,70 Q100,56 108,42" fill="none" stroke="#fff8f0" stroke-width="3" stroke-linecap="round"/></g>`);
+                case 'icecoffee': return dish(`
+                    <g class="build-layer" data-step="0"><ellipse cx="90" cy="156" rx="46" ry="8.5" fill="#d99b26" stroke="#362212" stroke-width="2.5"/></g>
+                    <g class="build-layer" data-step="1"><path d="M58,52 L122,52 L112,150 L68,150 Z" fill="rgba(255,255,255,0.6)" stroke="#362212" stroke-width="3"/></g>
+                    <g class="build-layer" data-step="2"><path d="M61,72 L119,72 L111,148 L69,148 Z" fill="#3e2318"/></g>
+                    <g class="build-layer" data-step="3"><rect x="68" y="64" width="20" height="17" rx="3.5" fill="rgba(255,255,255,0.82)" stroke="#362212" stroke-width="1.5" transform="rotate(-10 78 72)"/><rect x="92" y="76" width="18" height="16" rx="3.5" fill="rgba(255,255,255,0.75)" stroke="#362212" stroke-width="1.5" transform="rotate(14 101 84)"/></g>
+                    <g class="build-layer" data-step="4"><rect x="102" y="16" width="7" height="94" rx="2" fill="#d32f2f" stroke="#362212" stroke-width="2" transform="rotate(10 105 63)"/></g>`);
+                case 'pancake': case 'waffle': return dish(`
+                    <g class="build-layer" data-step="0"><ellipse cx="90" cy="152" rx="68" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/></g>
+                    <g class="build-layer" data-step="1"><rect x="38" y="128" width="104" height="22" rx="11" fill="#e69535" stroke="#362212" stroke-width="2.5"/></g>
+                    <g class="build-layer" data-step="2"><rect x="40" y="109" width="100" height="22" rx="11" fill="#f0a23a" stroke="#362212" stroke-width="2.5"/></g>
+                    <g class="build-layer" data-step="3"><rect x="42" y="90" width="96" height="22" rx="11" fill="#f7b249" stroke="#362212" stroke-width="2.5"/><path d="M52,92 Q66,112 76,96 Q90,118 104,96 Q116,114 128,92" fill="none" stroke="#8b4513" stroke-width="4" stroke-linecap="round"/></g>
+                    <g class="build-layer" data-step="4"><rect x="76" y="78" width="28" height="14" rx="3" fill="#fff176" stroke="#c79a00" stroke-width="2"/><path class="steam-1" d="M74,66 Q68,52 76,38" fill="none" stroke="#fff8f0" stroke-width="2.5" stroke-linecap="round"/><path class="steam-2" d="M106,66 Q112,52 104,38" fill="none" stroke="#fff8f0" stroke-width="2.5" stroke-linecap="round"/></g>`);
+                case 'toast': case 'french_toast': return dish(`
+                    <g class="build-layer" data-step="0"><ellipse cx="90" cy="152" rx="68" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/></g>
+                    <g class="build-layer" data-step="1"><rect x="42" y="88" width="96" height="60" rx="10" fill="#a45c22" stroke="#362212" stroke-width="3"/></g>
+                    <g class="build-layer" data-step="2"><rect x="50" y="96" width="80" height="44" rx="6" fill="${id==='french_toast'?'#f5c542':'#fff3d1'}" stroke="#c48a3a" stroke-width="2"/></g>
+                    <g class="build-layer" data-step="3"><path d="M56,118 L124,118 M90,98 L90,138" stroke="#d99b26" stroke-width="2" stroke-dasharray="4 3"/></g>
+                    <g class="build-layer" data-step="4"><rect x="76" y="106" width="28" height="18" rx="4" fill="#fff176" stroke="#c79a00" stroke-width="2"/><path class="steam-1" d="M74,78 Q68,64 76,50" fill="none" stroke="#fff8f0" stroke-width="2.5"/></g>`);
+                case 'sundae': return dish(`
+                    <g class="build-layer" data-step="0"><ellipse cx="90" cy="156" rx="44" ry="8" fill="#eaf5f2" stroke="#362212" stroke-width="2.5"/><path d="M78,130 L102,130 L96,154 L84,154 Z" fill="#eaf5f2" stroke="#362212" stroke-width="2.5"/></g>
+                    <g class="build-layer" data-step="1"><path d="M46,66 Q90,144 134,66 Z" fill="rgba(255,255,255,0.6)" stroke="#362212" stroke-width="3"/></g>
+                    <g class="build-layer" data-step="2"><path d="M58,84 Q90,126 122,84 Z" fill="#e91e63"/></g>
+                    <g class="build-layer" data-step="3"><circle cx="72" cy="64" r="20" fill="#fff8f0" stroke="#362212" stroke-width="2.2"/><circle cx="108" cy="64" r="20" fill="#f8bbd0" stroke="#362212" stroke-width="2.2"/></g>
+                    <g class="build-layer" data-step="4"><path d="M92,62 L126,22" stroke="#5d321c" stroke-width="6" stroke-linecap="round"/><circle cx="90" cy="40" r="10" fill="#e53935" stroke="#362212" stroke-width="2"/></g>`);
+                case 'sandwich': case 'katsu': return dish(`
+                    <g class="build-layer" data-step="0"><ellipse cx="90" cy="152" rx="70" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/></g>
+                    <g class="build-layer" data-step="1"><polygon points="44,142 90,74 136,142" fill="#ffe8b6" stroke="#362212" stroke-width="3"/></g>
+                    <g class="build-layer" data-step="2"><polygon points="50,136 90,82 130,136" fill="${id==='katsu'?'#8d4925':'#fbc02d'}" stroke="#362212" stroke-width="2"/></g>
+                    <g class="build-layer" data-step="3"><path d="M52,126 Q90,134 128,126" stroke="#66bb6a" stroke-width="5" fill="none"/></g>
+                    <g class="build-layer" data-step="4"><polygon points="58,144 104,76 146,144" fill="#fff3d1" stroke="#362212" stroke-width="3" opacity="0.92"/></g>`);
+                case 'jelly': return dish(`
+                    <g class="build-layer" data-step="0"><ellipse cx="90" cy="154" rx="54" ry="10" fill="#eaf5f2" stroke="#362212" stroke-width="2.5"/></g>
+                    <g class="build-layer" data-step="1"><path d="M50,74 L130,74 L118,146 L62,146 Z" fill="rgba(255,255,255,0.5)" stroke="#362212" stroke-width="3"/></g>
+                    <g class="build-layer" data-step="2"><path d="M56,92 L124,92 L116,142 L64,142 Z" fill="#2c160d"/></g>
+                    <g class="build-layer" data-step="3"><path d="M64,92 Q78,66 90,74 Q102,66 116,92 Z" fill="#fff8f0" stroke="#362212" stroke-width="2.2"/></g>
+                    <g class="build-layer" data-step="4"><circle cx="90" cy="64" r="8" fill="#e53935" stroke="#362212" stroke-width="2"/></g>`);
+                case 'shortcake': return dish(`
+                    <g class="build-layer" data-step="0"><ellipse cx="90" cy="152" rx="68" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/></g>
+                    <g class="build-layer" data-step="1"><rect x="44" y="122" width="92" height="24" rx="6" fill="#f7d392" stroke="#362212" stroke-width="2.5"/></g>
+                    <g class="build-layer" data-step="2"><rect x="44" y="108" width="92" height="16" rx="4" fill="#fff8f0" stroke="#362212" stroke-width="2"/><circle cx="64" cy="116" r="5" fill="#e53935"/><circle cx="90" cy="116" r="5" fill="#e53935"/><circle cx="116" cy="116" r="5" fill="#e53935"/></g>
+                    <g class="build-layer" data-step="3"><rect x="44" y="84" width="92" height="24" rx="6" fill="#fff8f0" stroke="#362212" stroke-width="2.5"/></g>
+                    <g class="build-layer" data-step="4"><path d="M78,84 Q90,56 102,84 Z" fill="#e53935" stroke="#362212" stroke-width="2"/><path d="M84,66 L90,56 L96,66" fill="#2e7d32"/></g>`);
+                case 'tiramisu': return dish(`
+                    <g class="build-layer" data-step="0"><ellipse cx="90" cy="152" rx="68" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/></g>
+                    <g class="build-layer" data-step="1"><rect x="46" y="122" width="88" height="24" rx="4" fill="#4e2e1e" stroke="#362212" stroke-width="2.5"/></g>
+                    <g class="build-layer" data-step="2"><rect x="46" y="104" width="88" height="18" rx="3" fill="#fff3e0" stroke="#362212" stroke-width="2"/></g>
+                    <g class="build-layer" data-step="3"><rect x="46" y="88" width="88" height="16" rx="4" fill="#6d4c41" stroke="#362212" stroke-width="2.5"/></g>
+                    <g class="build-layer" data-step="4"><circle cx="70" cy="96" r="3" fill="#3e2723"/><circle cx="92" cy="94" r="3" fill="#3e2723"/><circle cx="114" cy="96" r="3" fill="#3e2723"/></g>`);
+                case 'napolitan': return dish(`
+                    <g class="build-layer" data-step="0"><ellipse cx="90" cy="148" rx="70" ry="16" fill="#e0e0e0" stroke="#362212" stroke-width="3"/></g>
+                    <g class="build-layer" data-step="1"><ellipse cx="90" cy="134" rx="54" ry="22" fill="#e65100" stroke="#362212" stroke-width="2.5"/></g>
+                    <g class="build-layer" data-step="2"><path d="M54,128 Q78,108 106,128 Q126,118 134,134" fill="none" stroke="#ff9800" stroke-width="6" stroke-linecap="round"/><path d="M48,136 Q86,118 122,138" fill="none" stroke="#ffa726" stroke-width="5" stroke-linecap="round"/></g>
+                    <g class="build-layer" data-step="3"><ellipse cx="70" cy="122" rx="10" ry="6" fill="#d32f2f" stroke="#362212" stroke-width="1.5"/><ellipse cx="112" cy="124" rx="10" ry="6" fill="#2e7d32" stroke="#362212" stroke-width="1.5"/></g>
+                    <g class="build-layer" data-step="4"><path class="steam-1" d="M74,94 Q68,78 76,62" fill="none" stroke="#fff8f0" stroke-width="3" stroke-linecap="round"/><path class="steam-2" d="M104,90 Q110,74 102,58" fill="none" stroke="#fff8f0" stroke-width="3" stroke-linecap="round"/></g>`);
+                case 'omurice': return dish(`
+                    <g class="build-layer" data-step="0"><ellipse cx="90" cy="148" rx="70" ry="16" fill="#fff8f0" stroke="#362212" stroke-width="3"/></g>
+                    <g class="build-layer" data-step="1"><ellipse cx="90" cy="126" rx="56" ry="28" fill="#fbc02d" stroke="#362212" stroke-width="3"/></g>
+                    <g class="build-layer" data-step="2"><path d="M48,124 Q90,94 132,124" fill="none" stroke="#fdd835" stroke-width="6"/></g>
+                    <g class="build-layer" data-step="3"><path d="M58,124 Q72,110 86,124 Q100,138 114,124 Q122,116 126,122" fill="none" stroke="#e53935" stroke-width="5.5" stroke-linecap="round"/></g>
+                    <g class="build-layer" data-step="4"><path class="steam-1" d="M76,88 Q70,72 78,56" fill="none" stroke="#fff8f0" stroke-width="3" stroke-linecap="round"/><path class="steam-2" d="M106,86 Q112,70 104,54" fill="none" stroke="#fff8f0" stroke-width="3" stroke-linecap="round"/></g>`);
+                case 'curry': return dish(`
+                    <g class="build-layer" data-step="0"><ellipse cx="90" cy="148" rx="72" ry="16" fill="#fff8f0" stroke="#362212" stroke-width="3"/></g>
+                    <g class="build-layer" data-step="1"><ellipse cx="64" cy="128" rx="34" ry="20" fill="#5d321c" stroke="#362212" stroke-width="2.5"/></g>
+                    <g class="build-layer" data-step="2"><ellipse cx="114" cy="126" rx="32" ry="22" fill="#fff8e1" stroke="#362212" stroke-width="2.5"/></g>
+                    <g class="build-layer" data-step="3"><circle cx="56" cy="124" r="6" fill="#e65100"/><circle cx="72" cy="132" r="7" fill="#fbc02d"/></g>
+                    <g class="build-layer" data-step="4"><path class="steam-1" d="M62,96 Q56,80 64,64" fill="none" stroke="#fff8f0" stroke-width="3" stroke-linecap="round"/><path class="steam-2" d="M112,92 Q118,76 110,60" fill="none" stroke="#fff8f0" stroke-width="3" stroke-linecap="round"/></g>`);
+                case 'donut': return dish(`
+                    <g class="build-layer" data-step="0"><ellipse cx="90" cy="152" rx="66" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/></g>
+                    <g class="build-layer" data-step="1"><ellipse cx="90" cy="116" rx="48" ry="34" fill="#d48a29" stroke="#362212" stroke-width="3"/></g>
+                    <g class="build-layer" data-step="2"><ellipse cx="90" cy="110" rx="46" ry="28" fill="#f8bbd0" stroke="#362212" stroke-width="2"/></g>
+                    <g class="build-layer" data-step="3"><ellipse cx="90" cy="114" rx="16" ry="10" fill="#fff8f0" stroke="#362212" stroke-width="2.5"/></g>
+                    <g class="build-layer" data-step="4"><circle cx="64" cy="100" r="3" fill="#ffeb3b"/><circle cx="116" cy="102" r="3" fill="#4fc3f7"/><circle cx="90" cy="88" r="3" fill="#e53935"/></g>`);
+                default: return buildDishSvg('soda');
+            }
+        }
+
+        function renderStageItem(id) {
+            document.getElementById('stage-item').innerHTML = buildDishSvg(id);
+            updateStageAnimation(id, 0);
+        }
+        function updateStageAnimation(id, r) {
+            const layers = document.querySelectorAll('#stage-item .build-layer');
+            if (!layers.length) return;
+            layers.forEach((layer, idx) => {
+                if (r >= (idx === 0 ? 0.0 : idx / layers.length) || r === 1) layer.classList.add('show');
+                else layer.classList.remove('show');
+            });
+            const svg = document.querySelector('#stage-item .dish-svg');
+            if (svg && r >= 1) { svg.classList.remove('dish-done'); void svg.offsetWidth; svg.classList.add('dish-done'); }
+        }
+
+        // 遊戲狀態
+        let currentUser = null, currentStage = 5, progress = 0, money = 0, clearedCount = 0;
+        let totalTyped = 0, correctTyped = 0, rhythmBest = 0;
+        let ownedSongs = ['neon_shibuya'], unlockedBgmSongs = [], songStats = {}, selectedCafeBgm = '';
+        let cafeBgmPlaying = false, activeSong = SONGS[0];
+
+        let currentDay = 1, maxUnlockedDay = 1, dayCustDone = 0, dayTimeLeft = 55;
+        let dayTimerInterval = null, dayActive = false, dayWaitingFirstKey = false;
+        let isPaused = false;
+
+        let currentOrderObj = null, currentTargetText = "", activeTab = 'cafe';
+        let bgmVolume = 0.70, sfxVolume = 0.80;
+
+        let audioCtx = null, songSynthTimer = null, songStep = 0;
+        function initAudio() {
+            if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        }
+        ['click','keydown','touchstart'].forEach(evt => window.addEventListener(evt, () => initAudio(), { passive: true }));
+
+        function playTone(freq, dur = 0.08, type = 'triangle', vol = 0.22, isBgm = false) {
+            initAudio();
+            const scale = isBgm ? bgmVolume : sfxVolume;
+            if (!audioCtx || !freq || scale <= 0) return;
+            try {
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+                osc.type = type; osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(vol * scale, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(now); osc.stop(now + dur);
+            } catch (e) {}
+        }
+        function playTypeSound() { playTone(520, 0.04, 'triangle', 0.18, false); }
+        function playErrorSound() { playTone(180, 0.11, 'sawtooth', 0.24, false); setTimeout(() => playTone(125, 0.16, 'sawtooth', 0.22, false), 65); }
+        function playWinSound() { playTone(523.25, 0.12, 'sine', 0.18, false); setTimeout(() => playTone(659.25, 0.12, 'sine', 0.18, false), 80); setTimeout(() => playTone(783.99, 0.22, 'sine', 0.20, false), 160); }
+
+        function startSongSynth(song, volScale = 1.0) {
+            stopSongSynth(); if (!song) return; initAudio(); songStep = 0;
+            const stepMs = Math.round((60000 / song.bpm) / 2);
+            songSynthTimer = setInterval(() => {
+                if (isPaused) return;
+                const s = songStep % 16, chordIdx = Math.floor(s / 4);
+                const bFreq = song.bass[s];
+                if (bFreq) playTone(bFreq, stepMs / 1000 * 0.9, 'triangle', 0.08 * volScale, true);
+                if (s % 4 === 0) song.chords[chordIdx].forEach(cf => playTone(cf, (stepMs * 3.8) / 1000, 'sine', 0.032 * volScale, true));
+                const mFreq = song.melody[s];
+                if (mFreq) playTone(mFreq, (stepMs * 1.1) / 1000, 'triangle', 0.055 * volScale, true);
+                songStep++;
+            }, stepMs);
+        }
+        function stopSongSynth() { clearInterval(songSynthTimer); songSynthTimer = null; }
+
+        // 音量設定
+        document.getElementById('open-volume-btn').addEventListener('click', () => document.getElementById('volume-modal').classList.add('show'));
+        document.getElementById('close-volume-btn').addEventListener('click', () => {
+            document.getElementById('volume-modal').classList.remove('show');
+            if (activeTab === 'cafe') document.getElementById('cafe-input').focus();
+        });
+        document.getElementById('bgm-vol-slider').addEventListener('input', (e) => {
+            bgmVolume = Number(e.target.value) / 100;
+            document.getElementById('bgm-vol-val').innerText = `${e.target.value}%`;
+        });
+        document.getElementById('sfx-vol-slider').addEventListener('input', (e) => {
+            sfxVolume = Number(e.target.value) / 100;
+            document.getElementById('sfx-vol-val').innerText = `${e.target.value}%`;
+            if (sfxVolume > 0) playTypeSound();
+        });
+
+        // 暫停控制
+        function togglePause(forceState) {
+            const next = typeof forceState === 'boolean' ? forceState : !isPaused;
+            if (next && activeTab === 'cafe' && currentStage === 5 && !dayActive) return;
+            if (next && activeTab === 'music' && !rRunning) return;
+            isPaused = next;
+            document.getElementById('pause-modal').classList.toggle('show', isPaused);
+            if (!isPaused && activeTab === 'cafe') document.getElementById('cafe-input').focus();
+        }
+        document.getElementById('pause-btn').addEventListener('click', () => togglePause(true));
+        document.getElementById('r-pause-btn').addEventListener('click', () => togglePause(true));
+        document.getElementById('resume-btn').addEventListener('click', () => togglePause(false));
+        document.getElementById('pause-restart-btn').addEventListener('click', () => { togglePause(false); if (activeTab === 'cafe' && currentStage === 5) startDay(currentDay); });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.code !== 'Space') return;
+            if (document.getElementById('login-modal').classList.contains('show')) return;
+            if (document.getElementById('volume-modal').classList.contains('show')) return;
+            if (isPaused) { e.preventDefault(); togglePause(false); return; }
+            if (activeTab === 'cafe' && currentStage === 5 && dayActive) {
+                const curVal = document.getElementById('cafe-input').value.toLowerCase();
+                if (currentTargetText[curVal.length] === ' ') return;
+                e.preventDefault(); togglePause(true);
+            } else if (activeTab === 'music' && rRunning) {
+                e.preventDefault(); togglePause(true);
+            }
+        });
+
+        function getSongById(id) { return SONGS.find(s => s.id === id) || null; }
+        function getCurrentBonusPct() {
+            if (!selectedCafeBgm || !unlockedBgmSongs.includes(selectedCafeBgm)) return 0;
+            const s = getSongById(selectedCafeBgm); return s ? s.bonusPct : 0;
+        }
+        function formatDur(sec) { return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`; }
+
+        function resetSessionData(name) {
+            stopCafeBgm(); currentUser = name || null;
+            money = 0; clearedCount = 0; totalTyped = 0; correctTyped = 0; rhythmBest = 0;
+            maxUnlockedDay = 1; currentDay = 1; ownedSongs = ['neon_shibuya']; unlockedBgmSongs = []; songStats = {}; selectedCafeBgm = '';
+            document.getElementById('player-name').innerText = name ? name : "訪客";
+            refreshBgmBar(); renderSongList(); updateUI();
+        }
+
+        function refreshBgmBar() {
+            const sel = document.getElementById('bgm-select');
+            sel.innerHTML = '<option value="">無背景音樂 (0% 加成)</option>';
+            unlockedBgmSongs.forEach(id => {
+                const s = getSongById(id); if (!s) return;
+                const opt = document.createElement('option'); opt.value = s.id; opt.innerText = `${s.title} (+${s.bonusPct}%)`; sel.appendChild(opt);
+            });
+            if (selectedCafeBgm && !unlockedBgmSongs.includes(selectedCafeBgm)) selectedCafeBgm = '';
+            sel.value = selectedCafeBgm;
+            document.getElementById('bgm-bonus-pill').innerText = `營業額加成: +${getCurrentBonusPct()}%`;
+            document.getElementById('bgm-toggle-btn').innerText = cafeBgmPlaying ? '靜音' : '播放';
+        }
+        function stopCafeBgm() { cafeBgmPlaying = false; if (!rRunning) stopSongSynth(); const b = document.getElementById('bgm-toggle-btn'); if (b) b.innerText = '播放'; }
+        document.getElementById('bgm-select').addEventListener('change', (e) => {
+            selectedCafeBgm = e.target.value;
+            document.getElementById('bgm-bonus-pill').innerText = `營業額加成: +${getCurrentBonusPct()}%`;
+            if (cafeBgmPlaying) { if (!selectedCafeBgm) stopCafeBgm(); else startSongSynth(getSongById(selectedCafeBgm), 0.72); }
+        });
+        document.getElementById('bgm-toggle-btn').addEventListener('click', () => {
+            if (cafeBgmPlaying) { stopCafeBgm(); return; }
+            if (!selectedCafeBgm) { alert('尚未選擇已解鎖的常駐歌曲！'); return; }
+            cafeBgmPlaying = true; startSongSynth(getSongById(selectedCafeBgm), 0.72);
+            document.getElementById('bgm-toggle-btn').innerText = '靜音';
+        });
+
+        // 登入事件
+        document.getElementById('confirm-login-btn').addEventListener('click', async () => {
+            const val = document.getElementById('nickname-input').value.trim();
+            if (!val) { alert("請輸入暱稱，或選擇「訪客模式」喔！"); return; }
+            const btn = document.getElementById('confirm-login-btn'), old = btn.innerText;
+            btn.disabled = true; btn.innerText = " 讀取雲端存檔中...";
+            resetSessionData(val);
+            try {
+                const res = await fetch(GAS_WEBAPP_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "load", nickname: val }) });
+                const result = await res.json();
+                if (result.status === "ok" && result.found && result.data) {
+                    const d = result.data;
+                    money = d.money || 0; maxUnlockedDay = d.maxUnlockedDay || 1; currentDay = maxUnlockedDay;
+                    clearedCount = d.clearedCount || 0; rhythmBest = d.rhythmBest || 0;
+                    ownedSongs = Array.isArray(d.ownedSongs) ? d.ownedSongs : ['neon_shibuya'];
+                    unlockedBgmSongs = Array.isArray(d.unlockedBgmSongs) ? d.unlockedBgmSongs : [];
+                    if (unlockedBgmSongs.length > 0) selectedCafeBgm = unlockedBgmSongs[0];
+                    refreshBgmBar(); renderSongList(); updateUI();
+                    alert(`歡迎回來，${val} 店長！\n已成功載入雲端進度：Day ${maxUnlockedDay}／營業額 ${money.toLocaleString()} 元`);
+                }
+            } catch (err) { console.warn("雲端讀取失敗：", err); }
+            finally { btn.disabled = false; btn.innerText = old; document.getElementById('login-modal').classList.remove('show'); startIntroAnimation(); }
+        });
+        document.getElementById('guest-login-btn').addEventListener('click', () => { resetSessionData(null); document.getElementById('login-modal').classList.remove('show'); startIntroAnimation(); });
+        document.getElementById('switch-user-btn').addEventListener('click', () => { stopDayTimer(); stopRhythmGame(false); stopCafeBgm(); document.getElementById('nickname-input').value = currentUser || ''; document.getElementById('login-modal').classList.add('show'); });
+
+        // 前置小動畫
+        const introTexts = ["黃昏時分，你收到了一封舊信與黃銅鑰匙，那是長輩留下的昭和老字號《英打喫茶店》。","紅白條紋遮雨棚下的暖黃燈光依然亮著，只是店門已經許久沒有迎來新的客人。","「希望你能用雙手與節奏，端出熱騰騰的咖啡與甜點，讓這間老店恢復往日的人氣。」","掛上 OPEN 木牌，擦亮玻璃杯，《英打喫茶店》今天正式重新開張！"];
+        let introTimer = null, introStep = 0, introStartTime = 0;
+        function showIntroSlide(i) {
+            introStep = i;
+            for (let k = 0; k < 4; k++) { document.getElementById(`slide-${k}`).classList.toggle('active', k === i); document.getElementById(`dot-${k}`).classList.toggle('active', k === i); }
+            document.getElementById('intro-text').innerText = introTexts[i];
+            document.getElementById('intro-next-btn').innerText = (i === 3) ? '進入遊戲 →' : '下一幕 →';
+            document.getElementById('intro-prev-btn').disabled = (i === 0);
+        }
+        function startIntroAnimation() {
+            document.getElementById('intro-modal').classList.add('show');
+            introStartTime = Date.now(); showIntroSlide(0); clearInterval(introTimer);
+            introTimer = setInterval(() => {
+                const elapsed = Date.now() - introStartTime;
+                document.getElementById('intro-fill').style.width = `${Math.min(100, (elapsed / 12000) * 100)}%`;
+                const idx = Math.min(3, Math.floor(elapsed / 3000));
+                if (idx !== introStep) showIntroSlide(idx);
+                if (elapsed >= 12000) finishIntro();
+            }, 100);
+        }
+        function finishIntro() { clearInterval(introTimer); document.getElementById('intro-modal').classList.remove('show'); document.getElementById('practice-choice-modal').classList.add('show'); }
+        document.getElementById('skip-intro-btn').addEventListener('click', finishIntro);
+        document.getElementById('intro-prev-btn').addEventListener('click', () => { if (introStep > 0) { showIntroSlide(introStep - 1); introStartTime = Date.now() - introStep * 3000; } });
+        document.getElementById('intro-next-btn').addEventListener('click', () => { if (introStep < 3) { showIntroSlide(introStep + 1); introStartTime = Date.now() - introStep * 3000; } else finishIntro(); });
+        document.getElementById('choose-practice-btn').addEventListener('click', () => { document.getElementById('practice-choice-modal').classList.remove('show'); selectStage(1); });
+        document.getElementById('choose-shop-btn').addEventListener('click', () => { document.getElementById('practice-choice-modal').classList.remove('show'); selectStage(5); });
+
+        // 虛擬鍵盤
+        function initKeyboardUI() {
+            const create = (arr, id) => {
+                const el = document.getElementById(id); el.innerHTML = '';
+                arr.forEach(c => {
+                    const div = document.createElement('div'); div.className = 'key'; div.id = `key-${c === ';' ? 'semicolon' : c}`; div.innerText = c;
+                    if (fingerMap[c]) div.classList.add(fingerMap[c].class);
+                    el.appendChild(div);
+                });
+            };
+            create(["q","w","e","r","t","y","u","i","o","p"], 'kb-row-1');
+            create(["a","s","d","f","g","h","j","k","l",";"], 'kb-row-2');
+            create(["z","x","c","v","b","n","m"], 'kb-row-3');
+        }
+        function updateKeyboardGuide(nextChar) {
+            document.querySelectorAll('.key').forEach(k => k.classList.remove('active'));
+            if (!nextChar) return;
+            const c = nextChar.toLowerCase();
+            if (c === ' ') { document.getElementById('finger-hint').innerText = "雙手大拇指 (Space)"; return; }
+            if (fingerMap[c]) {
+                document.getElementById('finger-hint').innerText = fingerMap[c].name;
+                const el = document.getElementById(c === ';' ? 'key-semicolon' : `key-${c}`);
+                if (el) el.classList.add('active');
+            }
+        }
+
+        // 分頁切換
+        document.getElementById('btn-cafe').addEventListener('click', () => switchTab('cafe'));
+        document.getElementById('btn-music').addEventListener('click', () => switchTab('music'));
+        document.getElementById('btn-records').addEventListener('click', () => switchTab('records'));
+        function switchTab(tab) {
+            activeTab = tab; isPaused = false; document.getElementById('pause-modal').classList.remove('show');
+            stopRhythmGame(false); if (tab !== 'cafe') stopDayTimer();
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(`btn-${tab}`).classList.add('active');
+            document.getElementById(`${tab}-panel`).classList.add('active');
+            if (tab === 'cafe') { refreshBgmBar(); if (currentStage === 5 && !dayActive) startDay(currentDay); document.getElementById('cafe-input').focus(); }
+            if (tab === 'music') { stopCafeBgm(); showSongListView(); }
+            if (tab === 'records') renderRecordsTable();
+        }
+
+        // 正式營業 20 天
+        function stopDayTimer() { clearInterval(dayTimerInterval); dayTimerInterval = null; dayActive = false; dayWaitingFirstKey = false; }
+        function startDay(dayNum) {
+            stopDayTimer(); currentDay = dayNum; const cfg = dayConfigs[dayNum - 1];
+            dayCustDone = 0; dayTimeLeft = cfg.timeLimit; dayActive = true; dayWaitingFirstKey = true; isPaused = false;
+            document.getElementById('day-badge').innerText = `DAY ${cfg.day} / ${MAX_DAYS}`;
+            document.getElementById('tier-badge').innerText = cfg.label;
+            document.getElementById('day-cust-progress').innerText = `0/${cfg.customers}`;
+            document.getElementById('wait-start-hint').style.display = 'inline';
+            updateDayTimerUI(); loadCafeTarget();
+            dayTimerInterval = setInterval(() => {
+                if (!dayActive || isPaused || dayWaitingFirstKey || currentStage !== 5 || activeTab !== 'cafe') return;
+                dayTimeLeft = Math.max(0, +(dayTimeLeft - 0.2).toFixed(1));
+                updateDayTimerUI();
+                if (dayTimeLeft <= 0) handleDayFail();
+            }, 200);
+        }
+        function updateDayTimerUI() {
+            const cfg = dayConfigs[currentDay - 1], ratio = Math.max(0, Math.min(1, dayTimeLeft / cfg.timeLimit));
+            document.getElementById('day-timer-text').innerText = `${Math.ceil(dayTimeLeft)}s`;
+            const fill = document.getElementById('day-timer-fill');
+            fill.style.width = `${ratio * 100}%`; fill.classList.toggle('danger', ratio < 0.28);
+        }
+        function handleDayClear() {
+            stopDayTimer(); const cfg = dayConfigs[currentDay - 1];
+            const bonus = Math.round((cfg.day * 2000 + dayTimeLeft * 100) * (1 + getCurrentBonusPct() / 100));
+            money += bonus; if (currentDay >= maxUnlockedDay && maxUnlockedDay < MAX_DAYS) maxUnlockedDay = currentDay + 1;
+            updateUI(); playWinSound();
+            document.getElementById('day-result-title').innerText = currentDay === MAX_DAYS ? "恭喜通關！百年傳奇達成" : `Day ${currentDay} 營業達標！`;
+            document.getElementById('day-result-body').innerHTML = `今天順利接待了 <strong>${cfg.customers}</strong> 位客人！<br>剩餘時間獎勵：<strong>+${bonus.toLocaleString()} 元</strong>`;
+            document.getElementById('day-result-btns').innerHTML = currentDay === MAX_DAYS
+                ? `<button class="btn" onclick="closeDayResultAndStart(1)">重新挑戰 Day 1</button>`
+                : `<button class="btn" onclick="closeDayResultAndStart(${currentDay + 1})">開始 Day ${currentDay + 1}</button><button class="btn btn-secondary" onclick="closeDayResultAndStart(${currentDay})">重玩本日</button>`;
+            document.getElementById('day-result-modal').classList.add('show');
+        }
+        function handleDayFail() {
+            stopDayTimer();
+            document.getElementById('day-result-title').innerText = `Day ${currentDay} 時間到！`;
+            document.getElementById('day-result-body').innerHTML = `打烊時間到了！接待了 <strong>${dayCustDone} / ${dayConfigs[currentDay-1].customers}</strong> 位客人。`;
+            document.getElementById('day-result-btns').innerHTML = `<button class="btn" onclick="closeDayResultAndStart(${currentDay})">再挑戰 Day ${currentDay}</button>`;
+            document.getElementById('day-result-modal').classList.add('show');
+        }
+        function closeDayResultAndStart(d) { document.getElementById('day-result-modal').classList.remove('show'); startDay(d); }
+
+        document.getElementById('open-day-select-btn').addEventListener('click', () => {
+            const grid = document.getElementById('day-selector-grid'); grid.innerHTML = '';
+            dayConfigs.forEach(c => {
+                const btn = document.createElement('button'); btn.className = 'day-pill-btn';
+                const locked = c.day > maxUnlockedDay;
+                if (c.day === currentDay) btn.classList.add('current'); else if (c.day < maxUnlockedDay) btn.classList.add('cleared'); else if (locked) btn.classList.add('locked');
+                btn.innerHTML = `Day ${c.day}<br><small>${c.customers}客/${c.timeLimit}s</small>`;
+                btn.onclick = () => { if (locked) { alert(`請先通過 Day ${maxUnlockedDay}！`); return; } document.getElementById('day-select-modal').classList.remove('show'); startDay(c.day); };
+                grid.appendChild(btn);
+            });
+            document.getElementById('day-select-modal').classList.add('show');
+        });
+        document.getElementById('close-day-select-btn').addEventListener('click', () => document.getElementById('day-select-modal').classList.remove('show'));
+
+        function selectStage(s) {
+            stopDayTimer(); stopRhythmGame(false); isPaused = false; currentStage = s; progress = 0; activeTab = 'cafe';
+            document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('cafe-panel').classList.add('active');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('btn-cafe').classList.add('active');
+            updateUI(); if (s === 5) { refreshBgmBar(); startDay(currentDay); } else loadCafeTarget();
+        }
+        function startFullGame() { document.getElementById('victory-modal').classList.remove('show'); selectStage(5); }
+
+        function loadCafeTarget() {
+            if (currentStage === 5) {
+                const pool = orderPools[dayConfigs[currentDay - 1].tier];
+                currentOrderObj = pool[Math.floor(Math.random() * pool.length)];
+                document.getElementById('customer-order').innerText = currentOrderObj.display;
+                renderStageItem(currentOrderObj.id);
+                currentTargetText = currentOrderObj.text;
+            } else {
+                document.getElementById('customer-order').innerText = `練習目標：${stages[currentStage].name}`;
+                renderStageItem('soda');
+                currentTargetText = currentStage === 4 ? stage4Pool[Math.floor(Math.random() * stage4Pool.length)] : stages[currentStage].items[progress % stages[currentStage].items.length];
+            }
+            renderTarget('cafe-target', currentTargetText, '');
+            document.getElementById('cafe-input').value = '';
+            document.getElementById('cafe-input').focus();
+            updateKeyboardGuide(currentTargetText[0]);
+            document.getElementById('stage-progress').innerText = `${progress}/10`;
+        }
+
+        document.getElementById('cafe-input').addEventListener('input', (e) => {
+            if (isPaused) { e.target.value = e.target.value.slice(0, -1); return; }
+            if (currentStage === 5 && dayActive && dayWaitingFirstKey && e.target.value.length > 0) {
+                dayWaitingFirstKey = false; document.getElementById('wait-start-hint').style.display = 'none';
+            }
+            const val = e.target.value.toLowerCase(); totalTyped++;
+            if (currentTargetText.startsWith(val)) {
+                playTypeSound(); correctTyped++;
+                renderTarget('cafe-target', currentTargetText, val);
+                document.getElementById('cafe-feedback').innerText = '';
+                updateStageAnimation(currentStage === 5 ? (currentOrderObj ? currentOrderObj.id : 'soda') : 'soda', val.length / currentTargetText.length);
+                updateKeyboardGuide(currentTargetText[val.length] || '');
+                if (val === currentTargetText) {
+                    playWinSound();
+                    if (currentStage === 5) {
+                        const cfg = dayConfigs[currentDay - 1];
+                        const reward = Math.round(currentOrderObj.reward * cfg.rewardMult * (1 + getCurrentBonusPct() / 100));
+                        money += reward; clearedCount++; dayCustDone++;
+                        document.getElementById('day-cust-progress').innerText = `${dayCustDone}/${cfg.customers}`;
+                        document.getElementById('cafe-feedback').innerText = `製作完成！獲得 ${reward.toLocaleString()} 元`;
+                        if (dayCustDone >= cfg.customers) { updateUI(); setTimeout(handleDayClear, 420); return; }
+                    } else {
+                        progress++; money += 500;
+                        if (progress >= 10) {
+                            if (currentStage === 4) document.getElementById('victory-modal').classList.add('show');
+                            else { alert(`完成 10 題！進入 ${stages[currentStage+1].name}！`); selectStage(currentStage + 1); return; }
+                        }
+                    }
+                    updateUI(); setTimeout(loadCafeTarget, 420);
+                }
+            } else {
+                playErrorSound(); document.getElementById('cafe-feedback').innerText = '按錯字母囉，請對照下方提示鍵！';
+            }
+            updateUI();
+        });
+
+        function renderTarget(id, target, input) {
+            document.getElementById(id).innerHTML = `<span class="matched">${target.substring(0, input.length)}</span><span class="unmatched">${target.substring(input.length)}</span>`;
+        }
+
+        // 唱片行與音遊
+        function renderSongList() {
+            const box = document.getElementById('song-list-container'); box.innerHTML = '';
+            SONGS.forEach(s => {
+                const owned = ownedSongs.includes(s.id), bgmUnlocked = unlockedBgmSongs.includes(s.id);
+                const st = songStats[s.id] || { bestScore: 0, bestCombo: 0 };
+                const card = document.createElement('div'); card.className = 'song-card' + (bgmUnlocked ? ' unlocked' : '');
+                let actions = !owned
+                    ? `<button class="btn" onclick="buySong('${s.id}')">購買 (${s.price.toLocaleString()} 元)</button>`
+                    : `<button class="btn" onclick="openSongInRhythm('${s.id}')">挑戰音遊</button>` + (bgmUnlocked ? `<button class="btn ${selectedCafeBgm===s.id?'btn-success':'btn-secondary'}" onclick="equipCafeBgm('${s.id}')">${selectedCafeBgm===s.id?'播放中':'設為BGM'}</button>` : '');
+                card.innerHTML = `<div class="song-card-info"><div class="song-title">${s.title} <span class="song-badge diff">${s.difficulty}</span> <span class="song-badge bonus">+${s.bonusPct}%</span> ${bgmUnlocked?'<span class="song-badge ok">已解鎖</span>':''}</div><div class="song-meta">指法：<strong>${s.keyLabel}</strong>  門檻: 得分${s.reqScore} 或 Combo${s.reqCombo}  最高 ${st.bestScore}分</div></div><div class="song-card-actions">${actions}</div>`;
+                box.appendChild(card);
+            });
+        }
+        function buySong(id) {
+            const s = getSongById(id); if (!s || ownedSongs.includes(id)) return;
+            if (money < s.price) { alert(`營業額不足！購買「${s.title}」需要 ${s.price.toLocaleString()} 元。`); return; }
+            money -= s.price; ownedSongs.push(id); playWinSound(); renderSongList(); updateUI();
+        }
+        function equipCafeBgm(id) { if (!unlockedBgmSongs.includes(id)) return; selectedCafeBgm = id; refreshBgmBar(); renderSongList(); }
+        function showSongListView() { stopRhythmGame(false); document.getElementById('shop-view').style.display = 'block'; document.getElementById('music-view').style.display = 'none'; renderSongList(); }
+        function openSongInRhythm(id) {
+            const s = getSongById(id); if (!s) return; activeSong = s; stopCafeBgm();
+            document.getElementById('shop-view').style.display = 'none'; document.getElementById('music-view').style.display = 'block';
+            document.getElementById('r-song-title').innerText = `${s.title}  ${s.difficulty}`;
+            document.getElementById('r-song-meta').innerText = `${s.style}  ${s.bpm} BPM  ${formatDur(s.durationSec)}`;
+            document.getElementById('r-time').innerText = `${s.durationSec}s`; document.getElementById('r-score').innerText = '0'; document.getElementById('r-combo').innerText = '0';
+            document.getElementById('r-key-hint').innerText = `指法：${s.keyLabel}`;
+            document.getElementById('r-goal-text').innerText = `門檻：得分  ${s.reqScore} 或 Combo  ${s.reqCombo}`;
+            document.getElementById('r-bonus-text').innerText = `加成：+${s.bonusPct}% 營業額`;
+        }
+
+        let rRunning = false, rNotes = [], rScore = 0, rCombo = 0, rMaxCombo = 0, rTimeLeft = 0, rRaf = null, rSpawnTimer = null, rCountdownTimer = null;
+        function startRhythmGame() {
+            if (rRunning || !activeSong) return;
+            stopCafeBgm(); isPaused = false; rRunning = true; rScore = 0; rCombo = 0; rMaxCombo = 0; rNotes = []; rTimeLeft = activeSong.durationSec;
+            document.getElementById('vinyl').classList.add('playing');
+            document.getElementById('r-start-btn').disabled = true;
+            document.getElementById('r-pause-btn').disabled = false;
+            document.getElementById('r-stop-btn').disabled = false;
+            startSongSynth(activeSong, 1.0);
+            const keyPool = activeSong.keyPool || 'asdfghjkl', fallSpeed = activeSong.fallSpeed || 1.75;
+            rSpawnTimer = setInterval(() => {
+                if (!rRunning || isPaused) return;
+                const lane = Math.floor(Math.random() * 4), char = keyPool[Math.floor(Math.random() * keyPool.length)];
+                const el = document.createElement('div'); el.className = 'r-note'; el.innerText = char; el.style.top = '-52px';
+                document.getElementById(`lane-${lane}`).appendChild(el); rNotes.push({ char, lane, y: -52, el });
+            }, activeSong.spawnMs || 950);
+            rCountdownTimer = setInterval(() => {
+                if (!rRunning || isPaused) return;
+                rTimeLeft = Math.max(0, rTimeLeft - 1); document.getElementById('r-time').innerText = `${rTimeLeft}s`;
+                if (rTimeLeft <= 0) stopRhythmGame(true);
+            }, 1000);
+            function loop() {
+                if (!rRunning) return;
+                if (!isPaused) {
+                    for (let i = rNotes.length - 1; i >= 0; i--) {
+                        const n = rNotes[i]; n.y += fallSpeed; n.el.style.top = `${n.y}px`;
+                        if (n.y > 265) { n.el.remove(); rNotes.splice(i, 1); rCombo = 0; document.getElementById('r-combo').innerText = '0'; showJudge('MISS', '#ff8a80'); }
+                    }
+                }
+                rRaf = requestAnimationFrame(loop);
+            }
+            loop();
+        }
+        function stopRhythmGame(settle = true) {
+            const wasRunning = rRunning; rRunning = false; isPaused = false;
+            clearInterval(rSpawnTimer); clearInterval(rCountdownTimer); stopSongSynth(); cancelAnimationFrame(rRaf);
+            document.getElementById('vinyl').classList.remove('playing');
+            document.getElementById('r-start-btn').disabled = false;
+            document.getElementById('r-pause-btn').disabled = true;
+            document.getElementById('r-stop-btn').disabled = true;
+            rNotes.forEach(n => n.el.remove()); rNotes = [];
+            if (settle && wasRunning && activeSong) {
+                const earned = Math.max(0, Math.round(rScore * 10)); money += earned; if (rScore > rhythmBest) rhythmBest = rScore;
+                if (!songStats[activeSong.id]) songStats[activeSong.id] = { bestScore: 0, bestCombo: 0 };
+                if (rScore > songStats[activeSong.id].bestScore) songStats[activeSong.id].bestScore = rScore;
+                if (rMaxCombo > songStats[activeSong.id].bestCombo) songStats[activeSong.id].bestCombo = rMaxCombo;
+                const met = (rScore >= activeSong.reqScore || rMaxCombo >= activeSong.reqCombo);
+                if (met && !unlockedBgmSongs.includes(activeSong.id)) { unlockedBgmSongs.push(activeSong.id); if (!selectedCafeBgm) selectedCafeBgm = activeSong.id; playWinSound(); }
+                refreshBgmBar(); updateUI();
+                document.getElementById('rhythm-result-title').innerText = `${activeSong.title} 結算`;
+                document.getElementById('rhythm-result-body').innerHTML = `得分：<strong>${rScore}</strong> ／ 連擊：<strong>${rMaxCombo}</strong><br>獲得營業額：<strong>+${earned.toLocaleString()} 元</strong>`;
+                document.getElementById('rhythm-result-modal').classList.add('show');
+            }
+        }
+        function showJudge(text, color) { const p = document.getElementById('judge-pop'); p.innerText = text; p.style.color = color; p.classList.add('show'); setTimeout(() => p.classList.remove('show'), 260); }
+        document.getElementById('r-start-btn').addEventListener('click', startRhythmGame);
+        document.getElementById('r-stop-btn').addEventListener('click', () => stopRhythmGame(true));
+        document.getElementById('r-back-btn').addEventListener('click', showSongListView);
+        document.getElementById('rhythm-res-replay-btn').addEventListener('click', () => { document.getElementById('rhythm-result-modal').classList.remove('show'); startRhythmGame(); });
+        document.getElementById('rhythm-res-back-btn').addEventListener('click', () => { document.getElementById('rhythm-result-modal').classList.remove('show'); showSongListView(); });
+
+        window.addEventListener('keydown', (e) => {
+            if (!rRunning || isPaused || activeTab !== 'music') return;
+            const k = e.key.toLowerCase(); let bestIdx = -1, bestDist = 999;
+            rNotes.forEach((n, idx) => { if (n.char === k) { const d = Math.abs(n.y - 196); if (d < bestDist) { bestDist = d; bestIdx = idx; } } });
+            if (bestIdx !== -1 && bestDist <= 85) {
+                rNotes[bestIdx].el.remove(); rNotes.splice(bestIdx, 1); rCombo++; if (rCombo > rMaxCombo) rMaxCombo = rCombo;
+                if (bestDist <= 34) { rScore += 100; playTone(784, 0.12, 'triangle', 0.18, false); showJudge('PERFECT!', '#ffe082'); }
+                else { rScore += 60; playTone(587, 0.1, 'triangle', 0.16, false); showJudge('GOOD!', '#81c784'); }
+                document.getElementById('r-score').innerText = rScore; document.getElementById('r-combo').innerText = rCombo;
+            }
+        });
+
+        function renderRecordsTable() {
+            const acc = totalTyped === 0 ? 100 : Math.round((correctTyped / totalTyped) * 100);
+            document.getElementById('records-tbody').innerHTML = `<tr><td><strong>${currentUser||"訪客"}</strong></td><td>Day ${maxUnlockedDay}</td><td>${money.toLocaleString()} 元</td><td>${clearedCount}</td><td>${rhythmBest}</td><td>${acc}%</td></tr>`;
+        }
+
+        function updateUI() {
+            document.getElementById('money').innerText = money.toLocaleString();
+            document.getElementById('accuracy').innerText = totalTyped === 0 ? 100 : Math.round((correctTyped / totalTyped) * 100);
+            if (currentStage === 5) {
+                document.getElementById('prompt-box').style.display = "none";
+                document.getElementById('day-hud').style.display = "block";
+                document.getElementById('tab-buttons').style.display = "flex";
+                document.getElementById('bgm-bar').style.display = "flex";
+            } else {
+                document.getElementById('prompt-box').style.display = "block";
+                document.getElementById('day-hud').style.display = "none";
+                document.getElementById('tab-buttons').style.display = "none";
+                document.getElementById('bgm-bar').style.display = "none";
+            }
+            for (let i = 1; i <= 5; i++) document.getElementById(`btn-s${i}`).classList.toggle('active', i === currentStage);
+        }
+
+        document.getElementById('gdrive-sync-btn').addEventListener('click', async () => {
+            const btn = document.getElementById('gdrive-sync-btn'), old = btn.innerText;
+            btn.disabled = true; btn.innerText = " 同步中...";
+            const acc = totalTyped === 0 ? 100 : Math.round((correctTyped / totalTyped) * 100);
+            try {
+                const res = await fetch(GAS_WEBAPP_URL, {
+                    method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({ action: "sync", nickname: currentUser || "訪客", maxUnlockedDay, money, clearedCount, rhythmBest, accuracy: acc, unlockedSongsCount: unlockedBgmSongs.length, ownedSongs, unlockedBgmSongs })
+                });
+                const data = await res.json();
+                if (data.status === "ok") { if (confirm("已成功同步至你的 Google Drive 試算表！\n要開啟查看嗎？") && data.sheetUrl) window.open(data.sheetUrl, "_blank"); }
+                else alert("同步失敗：" + (data.message || "未知錯誤"));
+            } catch (err) { alert("連線失敗，請確認 Apps Script 部署權限已設為「我」與「任何人」。"); }
+            finally { btn.disabled = false; btn.innerText = old; }
+        });
+
+        initKeyboardUI(); refreshBgmBar(); renderSongList(); updateUI(); loadCafeTarget();
+    </script>
+</body>
+</html>
